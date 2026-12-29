@@ -23,8 +23,9 @@ KNet Proxy 是可选的分流插件，可按规则让流量直连或经过指定
 - 按规则分流，检查 DNS 解析，手动更新规则或恢复内置规则。
 - 查看近 30 天或 90 天的用量。UDP 和 IPv6 不经过这套透明代理。
 
-<!-- TODO: ![proxy-groups](docs/assets/proxy-groups.png) -->
-<!-- TODO: ![proxy-traffic](docs/assets/proxy-traffic.png) -->
+![代理策略组、当前出口与候选节点](docs/assets/proxy-groups.png)
+
+![代理流量、出口地区与用量统计](docs/assets/proxy-traffic.png)
 
 只有星云 MAX（SR1010）做过较完整的真机验证。其他机型尚未充分验证，功能取决于硬件和固件。设备限速和定时断网仍待真机验证。
 

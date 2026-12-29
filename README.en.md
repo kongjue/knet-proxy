@@ -21,8 +21,9 @@ KNet Proxy optionally routes IPv4 TCP traffic directly or through selected exits
 
 Import subscriptions, test and select exits, update or restore rules, diagnose DNS and review 30- or 90-day usage.
 
-<!-- TODO: ![proxy-groups](docs/assets/proxy-groups.png) -->
-<!-- TODO: ![proxy-traffic](docs/assets/proxy-traffic.png) -->
+![Proxy policy groups, current exit, and available nodes](docs/assets/proxy-groups.png)
+
+![Proxy traffic, exit regions, and usage statistics](docs/assets/proxy-traffic.png)
 
 Only the Nebula MAX (SR1010) has had substantial hardware testing. Other models remain unconfirmed. Device rate limits and scheduled blocking still need hardware validation.
 
