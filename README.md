@@ -10,7 +10,7 @@
 <h3>免刷机，在路由器上统一管理分流</h3>
 
 <p>
-  <img src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-1.0.5_%E5%86%85%E6%B5%8B-2563eb?style=flat-square" alt="版本 1.0.5 内测">
+  <img src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-1.0.5-2563eb?style=flat-square" alt="版本 1.0.5">
   <a href="https://github.com/kongjue/knet"><img src="https://img.shields.io/badge/%E5%8F%AF%E9%80%89%E6%8F%92%E4%BB%B6-%E9%9C%80%E6%90%AD%E9%85%8D_KNet_%E5%9F%BA%E5%BA%A7_%26_%E9%9D%A2%E6%9D%BF-059669?style=flat-square" alt="需搭配 KNet 基座与面板"></a>
   <img src="https://img.shields.io/badge/%E5%8D%8F%E8%AE%AE%E4%B8%8E%E6%9E%B6%E6%9E%84-IPv4_TCP_%C2%B7_ARM64-475569?style=flat-square" alt="IPv4 TCP ARM64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-GPL--3.0--only-0f172a?style=flat-square" alt="GPL-3.0-only"></a>
@@ -50,7 +50,7 @@
 > [!IMPORTANT]
 > **可选扩展插件：** 本仓库是 KNet 的可选分流代理插件，**运行在 [KNet 基座（kongjue/knet）](https://github.com/kongjue/knet) 上，并在配套的 [KNet Console（kongjue/knet-console）](https://github.com/kongjue/knet-console) 面板里配置与管理**。使用前请先成套安装基座和面板。
 >
-> **内测中，暂无公开下载。** 源码和安装包尚未公开，安装前请先核对 [机型和固件版本](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.md)。
+> **准备公开发布（1.0.5，配套 KNet 0.8.2）。** 安装前请先核对 [机型和固件版本](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.md)。
 
 ---
 
@@ -96,11 +96,11 @@
 
 | 部分 | 仓库 | 定位与必要性 | 依赖与配套版本 | 许可 |
 | --- | --- | --- | --- | --- |
-| **基座** | [kongjue/knet](https://github.com/kongjue/knet) | **必需**：底层服务与救援页，用 knet 仓库 `companion/` 工具箱安装 | 星云 MAX；版本 **0.8.1**（兼容版本 2.3.7） | GPL-3.0 |
-| **控制台（面板）** | [kongjue/knet-console](https://github.com/kongjue/knet-console) | **配套必需（日常使用）**：不装只有救援页，用于配置和管理代理 | KNet 基座 ≥ 2.3.7，接口约定 1.x；版本 **0.8.1** | MITNC-1.0（源码可见） |
-| **代理插件** | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy)（**当前仓库**） | **可选**：按需安装的分流代理 | KNet 基座 ≥ 2.2.0，ARM64；版本 **1.0.5**（包内编号 `zteclash`） | GPL-3.0-only |
+| **基座** | [kongjue/knet](https://github.com/kongjue/knet) | **必需**：底层服务与救援页，用 knet 仓库 `companion/` 工具箱安装 | 星云 MAX；版本 **0.8.2** | GPL-3.0 |
+| **控制台（面板）** | [kongjue/knet-console](https://github.com/kongjue/knet-console) | **配套必需（日常使用）**：不装只有救援页，用于配置和管理代理 | 搭配 **KNet 基座 0.8.x**；版本 **0.8.2** | MITNC-1.0（源码可见） |
+| **代理插件** | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy)（**当前仓库**） | **可选**：按需安装的分流代理 | 搭配 **KNet 基座 0.8.x**（ARM64）；版本 **1.0.5**（包内编号 `zteclash`） | GPL-3.0-only |
 
-按 **基座 → 控制台 → 代理插件** 的顺序安装，更新也按这个顺序。请搭配同一批版本：基座 `0.8.1`、控制台 `0.8.1`、代理插件 `1.0.5`。
+按 **基座 → 控制台 → 代理插件** 的顺序安装，更新也按这个顺序。日常只需按产品版本成套搭配：基座 `0.8.2`、控制台 `0.8.2`、代理插件 `1.0.5`。（安装包清单里的内部兼容协议版本由基座自动提供，无需用户关心。）
 
 ---
 
@@ -149,7 +149,7 @@
 
 ## 从源码构建
 
-**源码尚未上传。** 上传后需要 Windows PowerShell、Rust stable、Node.js 和 xz。先在基座的 `src/zteplus` 下运行 `go build ./cmd/rpkg`，把生成的 Windows 工具放到 `scripts/rpkg.exe`。用已有的 rpkg 开发密钥签名（默认路径 `dist/dev-local.key`，也可传 `-KeyPath`）。脚本不会创建私钥，输出到 `dist/`。
+需要 Windows PowerShell、Rust stable、Node.js 和 xz。先在基座的 `src/zteplus` 下运行 `go build ./cmd/rpkg`，把生成的 Windows 工具放到 `scripts/rpkg.exe`。用已有的 rpkg 开发密钥签名（默认路径 `dist/dev-local.key`，也可传 `-KeyPath`）。脚本不会创建私钥，输出到 `dist/`。
 
 ```powershell
 rustup target add aarch64-unknown-linux-musl

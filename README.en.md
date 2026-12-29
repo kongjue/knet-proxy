@@ -10,7 +10,7 @@
 <h3>Manage traffic rules without reflashing your router</h3>
 
 <p>
-  <img src="https://img.shields.io/badge/version-1.0.5_preview-2563eb?style=flat-square" alt="Version 1.0.5 preview">
+  <img src="https://img.shields.io/badge/version-1.0.5-2563eb?style=flat-square" alt="Version 1.0.5">
   <a href="https://github.com/kongjue/knet/blob/main/README.en.md"><img src="https://img.shields.io/badge/optional_plugin-KNet_base_%26_console-059669?style=flat-square" alt="Optional plugin for KNet base and console"></a>
   <img src="https://img.shields.io/badge/scope-IPv4_TCP_%C2%B7_ARM64-475569?style=flat-square" alt="IPv4 TCP ARM64">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-0f172a?style=flat-square" alt="GPL-3.0-only"></a>
@@ -50,7 +50,7 @@ We’re starting with ZTE routers and have run the plugin on the Nebula MAX (ZXS
 > [!IMPORTANT]
 > **Optional plugin:** This repository is an optional rule-based proxy plugin for KNet. It **runs on the [KNet base (kongjue/knet)](https://github.com/kongjue/knet/blob/main/README.en.md) and is managed in the companion [KNet Console (kongjue/knet-console)](https://github.com/kongjue/knet-console/blob/main/README.en.md)**. Install the base and console pair first.
 >
-> **Private preview.** No public downloads or source yet. Hardware testing is limited to [one model and firmware version](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md).
+> **Release candidate (1.0.5, for KNet 0.8.2).** Hardware testing is currently limited to [one model and firmware version](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md).
 
 ---
 
@@ -96,11 +96,11 @@ Router stock firmware (kept intact)
 
 | Part | Repository | Role & requirement | Depends on & version | License |
 | --- | --- | --- | --- | --- |
-| **Base** | [kongjue/knet](https://github.com/kongjue/knet/blob/main/README.en.md) | **Required**: core service & rescue page; installed via knet's `companion/` toolbox | Nebula MAX; version **0.8.1** (compatibility 2.3.7) | GPL-3.0 |
-| **Console** | [kongjue/knet-console](https://github.com/kongjue/knet-console/blob/main/README.en.md) | **Required for daily UI**: manages the router and this proxy plugin | KNet base ≥ 2.3.7, contract 1.x; version **0.8.1** | MITNC-1.0 (source-available) |
-| **Proxy plugin** | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy/blob/main/README.en.md) (**this repository**) | **Optional**: rule-based proxy add-on | KNet base ≥ 2.2.0, ARM64; version **1.0.5** (package ID `zteclash`) | GPL-3.0-only |
+| **Base** | [kongjue/knet](https://github.com/kongjue/knet/blob/main/README.en.md) | **Required**: core service & rescue page; installed via knet's `companion/` toolbox | Nebula MAX; version **0.8.2** | GPL-3.0 |
+| **Console** | [kongjue/knet-console](https://github.com/kongjue/knet-console/blob/main/README.en.md) | **Required for daily UI**: manages the router and this proxy plugin | Pairs with **KNet base 0.8.x**; version **0.8.2** | MITNC-1.0 (source-available) |
+| **Proxy plugin** | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy/blob/main/README.en.md) (**this repository**) | **Optional**: rule-based proxy add-on | Pairs with **KNet base 0.8.x** (ARM64); version **1.0.5** (package ID `zteclash`) | GPL-3.0-only |
 
-Install and update in the order **base → console → proxy plugin**. Keep versions matched: base `0.8.1`, console `0.8.1`, proxy plugin `1.0.5`.
+Install and update in the order **base → console → proxy plugin**. Match product versions as a batch: base `0.8.2`, console `0.8.2`, proxy plugin `1.0.5`. (Internal plugin compatibility versions inside package manifests are satisfied automatically by the base.)
 
 ---
 
@@ -149,7 +149,7 @@ If you lose internet after installing the plugin, click "停用全部插件" (di
 
 ## Build from source
 
-**The source has not been uploaded yet.** Once it is, you need Windows PowerShell, Rust stable, Node.js and xz. First run `go build ./cmd/rpkg` in the base's `src/zteplus` and put the resulting Windows tool at `scripts/rpkg.exe`. Supply an existing rpkg development key at `dist/dev-local.key` or with `-KeyPath`. The script never generates private keys. Output goes to `dist/`.
+Requires Windows PowerShell, Rust stable, Node.js and xz. First run `go build ./cmd/rpkg` in the base's `src/zteplus` and put the resulting Windows tool at `scripts/rpkg.exe`. Supply an existing rpkg development key at `dist/dev-local.key` or with `-KeyPath`. The script never generates private keys. Output goes to `dist/`.
 
 ```powershell
 rustup target add aarch64-unknown-linux-musl
