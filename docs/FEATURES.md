@@ -2,7 +2,7 @@
 
 # 功能说明
 
-这里写 KNet Proxy（代理分流插件）的功能。插件沿用上游 ZTEClash 1.0.5 的版本号，包内编号为 `zteclash`。基座和控制台的功能见 [knet](https://github.com/kongjue/knet/blob/main/docs/FEATURES.md) 和 [knet-console](https://github.com/kongjue/knet-console/blob/main/docs/FEATURES.md)。
+这里写 KNet Proxy（代理分流插件）的功能。基座和控制台的功能见 [knet](https://github.com/kongjue/knet/blob/main/docs/FEATURES.md) 和 [knet-console](https://github.com/kongjue/knet-console/blob/main/docs/FEATURES.md)。
 
 | 状态 | 含义 |
 | --- | --- |

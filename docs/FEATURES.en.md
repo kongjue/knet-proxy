@@ -2,7 +2,7 @@
 
 # Features
 
-This page covers the features of KNet Proxy (the proxy plugin). The plugin keeps upstream ZTEClash's version number 1.0.5, and the package ID is `zteclash`. For the base and the console, see [knet](https://github.com/kongjue/knet/blob/main/docs/FEATURES.en.md) and [knet-console](https://github.com/kongjue/knet-console/blob/main/docs/FEATURES.en.md).
+This page covers the features of KNet Proxy (the proxy plugin). For the base and the console, see [knet](https://github.com/kongjue/knet/blob/main/docs/FEATURES.en.md) and [knet-console](https://github.com/kongjue/knet-console/blob/main/docs/FEATURES.en.md).
 
 | Status | Meaning |
 | --- | --- |

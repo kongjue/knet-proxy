@@ -9,14 +9,14 @@
 
 **An optional rule-based proxy plugin for KNet: direct traffic stays direct, the rest goes through your proxy, and the rules update every day.**
 
-It runs on the [KNet base](https://github.com/kongjue/knet) and is managed in [KNet Console](https://github.com/kongjue/knet-console). It only takes over IPv4 TCP; UDP and IPv6 bypass it. It is a modified ZTEClash 1.0.5, so the version is still 1.0.5 and the package is still named `zteclash`.
+It runs on the [KNet base](https://github.com/kongjue/knet) and is managed in [KNet Console](https://github.com/kongjue/knet-console). It only takes over IPv4 TCP; UDP and IPv6 bypass it. The current version is 1.0.5.
 
 > **Not publicly released.** There is no download yet and the source has not been uploaded.
 
 ## What it does
 
-KNet adds these to ZTEClash:
-
+- **Nodes and proxy groups.** Import subscriptions and test node latency. Choose an exit by hand, or use automatic selection, fallback or load balancing.
+- **Rule-based routing.** Domain and IP rules decide what goes direct and what goes through the proxy, with Fake-IP and Redir-Host DNS modes.
 - **Daily rule updates that never install broken rules.** Three download sources are tried in turn, and new rules are used only after all files download and pass spot checks. Otherwise the current rules stay. You can restore the built-in rules at any time.
 - **No exit switching on a single timeout.** A failed latency test is repeated twice first. When another exit is merely faster, connections in use are kept.
 - **Devices stay online after updates.** Address mappings (Fake-IP) are kept across plugin restarts and updates.
@@ -24,8 +24,6 @@ KNet adds these to ZTEClash:
 - **Not an open proxy.** LAN devices that connect straight to the forwarding port are refused.
 - **X25519MLKEM768 for REALITY.** When a node asks for it, the handshake also sends an ML-KEM hybrid key share.
 - **No sensitive details in the console.** The status sent to the console leaves out subscription URLs, server addresses and the full configuration.
-
-Everything ZTEClash already had is still here: subscription import, node latency tests, proxy groups (manual, automatic, fallback, load balance), domain and IP rules, and the Fake-IP and Redir-Host DNS modes.
 
 See [Features](docs/FEATURES.en.md) for usage and limits.
 
@@ -70,17 +68,13 @@ On 2026-12-29 the maintainer confirmed the plugin runs normally on one 星云 MA
 - If your LAN or VPN uses `198.18.0.0/16`, it will clash with Fake-IP.
 - Forwarded connections are opened again by the plugin and may not use the device's original dual WAN exit. With dual WAN, check the exit from one device first.
 
-## What we added or changed compared with upstream
-
-The comparison is the diff of the plugin source in the KNet branch against ZTEClash commit `2115e41`. KNet added online rule updates (`src/ruleset.rs`) and per-day traffic statistics (`src/stats.rs`). It changed exit retesting, forwarding, Fake-IP persistence, the REALITY handshake and the status API, added the `ml-kem` dependency, and changed the output format from `.rpkg` to `.kpkg`. The plugin's own web page is the same as upstream. See the per-file list in [Features](docs/FEATURES.en.md#compared-with-upstream).
-
 ## Rescue
 
 If you lose internet after installing the plugin, click "停用全部插件" (disable all plugins) on the rescue page. When you are done, click "重新启用插件" (re-enable plugins). The management interface comes back, but the proxy plugin stays stopped until you start it again in the console. If the interface will not open either, change the address path to `/ui/rescue` to reach the rescue page. If nothing works, use the toolbox's "网络与插件救援". See [knet install, section 9](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md#9-when-something-goes-wrong).
 
 ## FAQ
 
-**Why is the package still called zteclash?**　It keeps the package ID of upstream ZTEClash. The KNet base stops packages with the same ID from the plugin market from replacing it.
+**Why is the package called zteclash?**　It is an inherited package ID; see [Origins and changes](#origins-and-changes). The KNet base stops packages with the same ID from the plugin market from replacing it.
 
 **Can games and voice calls go through the proxy?**　They mostly use UDP, which does not go through this plugin.
 
@@ -96,6 +90,12 @@ rustup target add aarch64-unknown-linux-musl
 ```
 
 Source layout: `src/` is the Rust service, `assets/` is the plugin web page, `geosite/` is the rule data, `package/` is the package manifest, and `scripts/` holds the pack scripts.
+
+## Origins and changes
+
+The comparison is the diff of the plugin source in the KNet branch against ZTEClash commit `2115e41`. KNet added online rule updates (`src/ruleset.rs`) and per-day traffic statistics (`src/stats.rs`). It changed exit retesting, forwarding, Fake-IP persistence, the REALITY handshake and the status API, added the `ml-kem` dependency, and changed the output format from `.rpkg` to `.kpkg`. The plugin's own web page is the same as upstream. See the per-file list in [Features](docs/FEATURES.en.md#compared-with-upstream).
+
+Subscription import, node latency tests, proxy groups, domain and IP rules, and the Fake-IP and Redir-Host DNS modes were already in ZTEClash. The plugin keeps its version number 1.0.5 and package ID `zteclash`.
 
 ## Acknowledgements
 

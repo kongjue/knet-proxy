@@ -9,14 +9,14 @@
 
 **KNet 的可选分流代理插件：该直连的直连，该走代理的走代理，规则每天自动更新。**
 
-它装在 [KNet 基座](https://github.com/kongjue/knet) 上，在 [KNet Console](https://github.com/kongjue/knet-console) 里管理。只接管 IPv4 TCP，UDP 和 IPv6 不经过它。插件基于 ZTEClash 1.0.5 修改，所以版本号仍是 1.0.5，包名仍是 `zteclash`。
+它装在 [KNet 基座](https://github.com/kongjue/knet) 上，在 [KNet Console](https://github.com/kongjue/knet-console) 里管理。只接管 IPv4 TCP，UDP 和 IPv6 不经过它。当前版本 1.0.5。
 
 > **尚未公开发布。** 现在还没有下载地址，源码也没有上传。
 
 ## 能做什么
 
-KNet 在 ZTEClash 的基础上加了这些：
-
+- **节点和策略组。** 导入订阅，测节点延迟，出口可以手动选，也可以自动优选、故障切换或轮询。
+- **按规则分流。** 按域名和 IP 决定直连还是走代理，支持 Fake-IP 和 Redir-Host 两种 DNS 模式。
 - **规则每天自动更新，坏了不换。** 三个下载地址轮流试，全部下载并通过抽查才启用。失败就继续用旧规则，也能一键恢复内置规则。
 - **出口偶尔超时不乱切。** 测速失败先复测两次。只是因为别的出口更快而切换时，正在用的连接不会断。
 - **更新后设备照常上网。** 插件重启或更新后保留地址映射（Fake-IP），设备不会因为地址失效连不上。
@@ -24,8 +24,6 @@ KNet 在 ZTEClash 的基础上加了这些：
 - **不会变成开放代理。** 局域网设备直接连转发端口会被拒绝。
 - **支持 REALITY 的 X25519MLKEM768。** 节点要求时，握手会同时发送 ML-KEM 混合密钥。
 - **控制台看不到敏感信息。** 给控制台的状态里不含订阅地址、服务器地址和完整配置。
-
-上游 ZTEClash 原有的功能也都保留：导入订阅、测节点延迟、策略组（手动、自动优选、故障切换、轮询）、按域名和 IP 分流、Fake-IP 和 Redir-Host 两种 DNS 模式。
 
 每项的用法和限制见 [功能说明](docs/FEATURES.md)。
 
@@ -70,17 +68,13 @@ KNet 在 ZTEClash 的基础上加了这些：
 - 内网或 VPN 如果用了 `198.18.0.0/16`，会和 Fake-IP 冲突。
 - 被转发的连接由插件重新发起，不一定沿用设备原来的双宽带出口。用双宽带时，先用一台设备核对出口。
 
-## 和上游相比，我们新增或改了什么
-
-对比依据是 KNet 分支里的插件源码相对 ZTEClash 提交 `2115e41` 的差异。新增了规则在线更新（`src/ruleset.rs`）和按天流量统计（`src/stats.rs`），改了出口复测、转发、Fake-IP 持久化、REALITY 握手和状态接口，新增依赖 `ml-kem`，输出格式从 `.rpkg` 改为 `.kpkg`。插件自带的网页和上游相同。逐个文件的清单见 [功能说明](docs/FEATURES.md#和上游相比)。
-
 ## 救援
 
 装了插件后上不了网，在救援页点“停用全部插件”。排查完点“重新启用插件”，管理界面会恢复，代理插件保持停用，要在控制台里手动再启动。界面也打不开时，把地址路径换成 `/ui/rescue` 进救援页。都不行时用工具箱的“网络与插件救援”。详见 [knet 安装说明第 9 节](https://github.com/kongjue/knet/blob/main/docs/INSTALL.md#9-出问题怎么办)。
 
 ## 常见问题
 
-**为什么包名还是 zteclash？**　沿用上游 ZTEClash 的包内编号。KNet 基座会阻止插件市场里同编号的包替换它。
+**为什么安装包叫 zteclash？**　这是沿用的包内编号，见 [来源与改动](#来源与改动)。KNet 基座会阻止插件市场里同编号的包替换它。
 
 **游戏和语音能走代理吗？**　大多用 UDP，不经过这个插件。
 
@@ -96,6 +90,12 @@ rustup target add aarch64-unknown-linux-musl
 ```
 
 源码目录：`src/` 是 Rust 服务，`assets/` 是插件网页，`geosite/` 是规则数据，`package/` 是包清单，`scripts/` 是打包脚本。
+
+## 来源与改动
+
+对比依据是 KNet 分支里的插件源码相对 ZTEClash 提交 `2115e41` 的差异。新增了规则在线更新（`src/ruleset.rs`）和按天流量统计（`src/stats.rs`），改了出口复测、转发、Fake-IP 持久化、REALITY 握手和状态接口，新增依赖 `ml-kem`，输出格式从 `.rpkg` 改为 `.kpkg`。插件自带的网页和上游相同。逐个文件的清单见 [功能说明](docs/FEATURES.md#和上游相比)。
+
+导入订阅、测节点延迟、策略组、按域名和 IP 分流，以及 Fake-IP 和 Redir-Host 两种 DNS 模式，是 ZTEClash 原有的功能。插件沿用它的版本号 1.0.5 和包内编号 `zteclash`。
 
 ## 致谢
 
