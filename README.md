@@ -7,61 +7,109 @@
 
 # KNet Proxy
 
-KNet Proxy 是可选的分流插件，可按规则让流量直连或经过指定出口，目前只处理 IPv4 TCP。
+**KNet 的可选分流代理插件：该直连的直连，该走代理的走代理，规则每天自动更新。**
 
-**KNet 0.8.0 · 尚未公开发布**。插件沿用 1.0.5，包内编号为 `zteclash`。
+它装在 [KNet 基座](https://github.com/kongjue/knet) 上，在 [KNet Console](https://github.com/kongjue/knet-console) 里管理。只接管 IPv4 TCP，UDP 和 IPv6 不经过它。插件基于 ZTEClash 1.0.5 修改，所以版本号仍是 1.0.5，包名仍是 `zteclash`。
 
-| 仓库 | 用途 |
-| --- | --- |
-| knet | 必需的路由器基座，内置救援页 |
-| knet-console | 单独安装的日常管理界面，依赖 KNet 基座 |
-| knet-proxy | 可选的代理插件，仅接管 IPv4 TCP |
+> **尚未公开发布。** 现在还没有下载地址，源码也没有上传。
 
 ## 能做什么
 
-- 导入订阅、测试节点延迟，手动选择出口或让策略组自动优选。
-- 按规则分流，检查 DNS 解析，手动更新规则或恢复内置规则。
-- 查看近 30 天或 90 天的用量。UDP 和 IPv6 不经过这套透明代理。
+KNet 在 ZTEClash 的基础上加了这些：
 
-![代理策略组、当前出口与候选节点](docs/assets/proxy-groups.png)
+- **规则每天自动更新，坏了不换。** 三个下载地址轮流试，全部下载并通过抽查才启用。失败就继续用旧规则，也能一键恢复内置规则。
+- **出口偶尔超时不乱切。** 测速失败先复测两次。只是因为别的出口更快而切换时，正在用的连接不会断。
+- **更新后设备照常上网。** 插件重启或更新后保留地址映射（Fake-IP），设备不会因为地址失效连不上。
+- **90 天流量统计。** 看每天用了多少、访问最多的是哪些网站，重启不丢。
+- **不会变成开放代理。** 局域网设备直接连转发端口会被拒绝。
+- **支持 REALITY 的 X25519MLKEM768。** 节点要求时，握手会同时发送 ML-KEM 混合密钥。
+- **控制台看不到敏感信息。** 给控制台的状态里不含订阅地址、服务器地址和完整配置。
+
+上游 ZTEClash 原有的功能也都保留：导入订阅、测节点延迟、策略组（手动、自动优选、故障切换、轮询）、按域名和 IP 分流、Fake-IP 和 Redir-Host 两种 DNS 模式。
+
+每项的用法和限制见 [功能说明](docs/FEATURES.md)。
+
+![策略组、当前出口与候选节点](docs/assets/proxy-groups.png)
+
+![规则、自动更新与规则命中统计](docs/assets/proxy-rules.png)
 
 ![代理流量、出口地区与用量统计](docs/assets/proxy-traffic.png)
 
-只有星云 MAX（SR1010）做过较完整的真机验证。其他机型尚未充分验证，功能取决于硬件和固件。设备限速和定时断网仍待真机验证。
+截图里的节点和数据都是演示数据。
 
-## 安装和更新
+## KNet 由三部分组成
 
-安装前请备份路由器配置，保留可用的旧包。KNet 暂无一键安装器。首次开通访问权限请参阅 [ZTEPlus](https://github.com/MiohalationM/zteplus) 上游文档。
+| 部分 | 仓库 | 必需 | 依赖 | 版本 | 许可 |
+| --- | --- | --- | --- | --- | --- |
+| 基座 | [kongjue/knet](https://github.com/kongjue/knet) | 必需 | 星云 MAX；用 knet 仓库 `companion/` 里的工具箱安装 | 0.8.1（兼容版本 2.3.7） | GPL-3.0 |
+| 控制台 | [kongjue/knet-console](https://github.com/kongjue/knet-console) | 建议，不装只有救援页 | 基座，兼容版本不低于 2.3.7，接口约定 1.x | 0.8.1 | MITNC-1.0（源码可见） |
+| 代理插件 | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy)（**当前仓库**） | 可选 | 基座，兼容版本不低于 2.2.0；ARM64 | 1.0.5（包内编号 `zteclash`） | GPL-3.0-only |
 
-1. 在上游工具箱中手动选择适配机型的 **KNet 基座包**。
-2. 打开基座管理地址，在救援页设置密码或登录，上传 `knet-console-0.8.0.kpkg` 并开始试用。界面加载成功后自动确认，120 秒内未确认会退回原界面或救援页。
-3. 需要代理时，在插件管理中本地导入 `zteclash-1.0.5-arm64.kpkg`，配置后再启用。
+按 基座 → 控制台 → 代理插件 的顺序安装，更新也按这个顺序。请搭配同一批的版本：基座 0.8.1、控制台 0.8.1、代理插件 1.0.5。
 
-更新时先升级基座，再导入新版界面并试用，插件单独更新。界面和插件使用 `.kpkg`，也兼容 `.rpkg`。KNet 自有更新源和精选插件清单仍在计划中。
+## 适配
 
-## 界面打不开怎么办
+代理插件跟着基座走：要先装好 KNet 基座，且路由器是 ARM64。KNet 只在星云 MAX（ZXSLC SR1010）上开发和试用，其他机型没有测过。完整说明见 [knet 适配说明](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.md)。
 
-把管理地址的路径换成 `/ui/rescue`，只让当前浏览器进入救援页。登录后查看退回原因，重新安装界面或退回上一版。若刚装过插件，可先停用全部插件排查。访问 `/ui/default` 恢复默认界面。救援页也打不开时，先检查本地连接和基座是否运行。
+## 安装
+
+1. 先按 [knet 安装说明](https://github.com/kongjue/knet/blob/main/docs/INSTALL.md) 装好基座和控制台。想让 AI 助手陪你装，见 [用 AI 安装](https://github.com/kongjue/knet/blob/main/docs/INSTALL-WITH-AI.md)。
+2. 在 KNet Console 打开“面板设置 → 更新”，在“代理插件”一行点“选择安装包安装”，选 `zteclash-1.0.5-arm64.kpkg`（也接受 `.rpkg`）。安装前会自动备份设置。
+3. 装好后打开代理页面，导入订阅、选出口，确认无误再启用。
+
+详细步骤见 [knet 安装说明第 6 节](https://github.com/kongjue/knet/blob/main/docs/INSTALL.md#6-可选导入代理插件)。
+
+## 验证情况
+
+2026-12-29，维护者在一台星云 MAX（SR1010）上确认插件正常运行。上面各项改动有单元测试，没有逐项做真机测试。
+
+## 先知道这些限制
+
+- 只接管 IPv4 TCP。UDP 和 IPv6 不经过这套透明代理，全局模式也一样。
+- 只支持 ARM64 路由器。
+- 内网或 VPN 如果用了 `198.18.0.0/16`，会和 Fake-IP 冲突。
+- 被转发的连接由插件重新发起，不一定沿用设备原来的双宽带出口。用双宽带时，先用一台设备核对出口。
+
+## 和上游相比，我们新增或改了什么
+
+对比依据是 KNet 分支里的插件源码相对 ZTEClash 提交 `2115e41` 的差异。新增了规则在线更新（`src/ruleset.rs`）和按天流量统计（`src/stats.rs`），改了出口复测、转发、Fake-IP 持久化、REALITY 握手和状态接口，新增依赖 `ml-kem`，输出格式从 `.rpkg` 改为 `.kpkg`。插件自带的网页和上游相同。逐个文件的清单见 [功能说明](docs/FEATURES.md#和上游相比)。
+
+## 救援
+
+装了插件后上不了网，在救援页点“停用全部插件”。排查完点“重新启用插件”，管理界面会恢复，代理插件保持停用，要在控制台里手动再启动。界面也打不开时，把地址路径换成 `/ui/rescue` 进救援页。都不行时用工具箱的“网络与插件救援”。详见 [knet 安装说明第 9 节](https://github.com/kongjue/knet/blob/main/docs/INSTALL.md#9-出问题怎么办)。
+
+## 常见问题
+
+**为什么包名还是 zteclash？**　沿用上游 ZTEClash 的包内编号。KNet 基座会阻止插件市场里同编号的包替换它。
+
+**游戏和语音能走代理吗？**　大多用 UDP，不经过这个插件。
+
+**规则更新失败会怎样？**　继续用正在用的规则。编进程序的内置规则始终作为后备。
 
 ## 从源码构建
 
-使用 Windows PowerShell、Rust stable、Node.js 和 xz。先在基座的 `src/zteplus` 下运行 `go build ./cmd/rpkg`，将生成的 Windows 工具放到插件的 `scripts/rpkg.exe`。打包脚本默认使用本地开发密钥，输出到 `dist/`。
+**源码尚未上传。** 上传后需要 Windows PowerShell、Rust stable、Node.js 和 xz。先在基座的 `src/zteplus` 下运行 `go build ./cmd/rpkg`，把生成的 Windows 工具放到 `scripts/rpkg.exe`。用已有的 rpkg 开发密钥签名（默认路径 `dist/dev-local.key`，也可传 `-KeyPath`）。脚本不会创建私钥，输出到 `dist/`。
 
 ```powershell
 rustup target add aarch64-unknown-linux-musl
 ./scripts/pack.ps1
 ```
 
-## 源码目录
+源码目录：`src/` 是 Rust 服务，`assets/` 是插件网页，`geosite/` 是规则数据，`package/` 是包清单，`scripts/` 是打包脚本。
 
-`src/` 放 Rust 服务，`assets/` 放插件网页，`geosite/` 放规则数据，`package/` 放清单，`scripts/` 放打包脚本。
+## 致谢
 
-## 许可与来源
+- [ZTEClash](https://github.com/longwudf/zteplus-plugin-zteclash)，longwudf，GPL-3.0。KNet Proxy 是它的修改版，代理核心、协议和网页都来自它。
+- 规则数据：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)，它的域名数据汇总自 [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community) 和 [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) 等项目。规则快照的许可待核实。
+- Rust 库：[tokio](https://github.com/tokio-rs/tokio)、[rustls](https://github.com/rustls/rustls)、[quinn](https://github.com/quinn-rs/quinn)、[h2](https://github.com/hyperium/h2)、[serde](https://github.com/serde-rs/serde)、[RustCrypto](https://github.com/RustCrypto) 的加密库、[x25519-dalek](https://github.com/dalek-cryptography/curve25519-dalek)、[blake3](https://github.com/BLAKE3-team/BLAKE3) 等。
+- 插件平台来自 KNet 基座，基座是 ZTEPlus 2.3.7（MiohalationM 及贡献者，GPL-3.0）的修改版，见 [knet 的致谢](https://github.com/kongjue/knet#致谢)。
 
-基于 [ZTEClash](https://github.com/longwudf/zteplus-plugin-zteclash) 1.0.5 · longwudf · GPL-3.0-only · [LICENSE](LICENSE)
+依赖的版本和许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-KNet 改动见 [更新日志](CHANGELOG.md)。
+## 许可
 
-## 安全与免责
+按 [GPL-3.0-only](LICENSE) 发布，和上游 ZTEClash 相同。改动记录见 [更新日志](CHANGELOG.md)。
 
-仅用于自己的设备。安装前备份，管理入口只对可信网络开放。错误配置可能造成断网或设置丢失，风险由使用者承担。本项目为非官方项目，与中兴、Ubiquiti 及各上游作者均无关联，也未获其授权或认可。
+## 免责
+
+只在自己的设备上使用。安装前备份，管理入口只对可信网络开放。配置错误可能造成断网或设置丢失，风险由使用者承担。本项目是非官方项目，与中兴、Ubiquiti 及各上游作者都没有关联，也没有得到他们的授权或认可。

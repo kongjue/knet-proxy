@@ -1,4 +1,4 @@
-[简体中文](README.md)
+[中文](README.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mark-dark.svg">
@@ -7,59 +7,109 @@
 
 # KNet Proxy
 
-KNet Proxy optionally routes IPv4 TCP traffic directly or through selected exits. UDP and IPv6 are outside its scope.
+**An optional rule-based proxy plugin for KNet: direct traffic stays direct, the rest goes through your proxy, and the rules update every day.**
 
-**KNet 0.8.0 · unreleased** · Plugin version 1.0.5, package ID `zteclash`.
+It runs on the [KNet base](https://github.com/kongjue/knet) and is managed in [KNet Console](https://github.com/kongjue/knet-console). It only takes over IPv4 TCP; UDP and IPv6 bypass it. It is a modified ZTEClash 1.0.5, so the version is still 1.0.5 and the package is still named `zteclash`.
 
-| Repository | Role |
-| --- | --- |
-| knet | Required router service and built-in recovery page |
-| knet-console | Separately installed management UI requiring the KNet base |
-| knet-proxy | Optional proxy for IPv4 TCP only |
+> **Not publicly released.** There is no download yet and the source has not been uploaded.
 
-## Features
+## What it does
 
-Import subscriptions, test and select exits, update or restore rules, diagnose DNS and review 30- or 90-day usage.
+KNet adds these to ZTEClash:
 
-![Proxy policy groups, current exit, and available nodes](docs/assets/proxy-groups.png)
+- **Daily rule updates that never install broken rules.** Three download sources are tried in turn, and new rules are used only after all files download and pass spot checks. Otherwise the current rules stay. You can restore the built-in rules at any time.
+- **No exit switching on a single timeout.** A failed latency test is repeated twice first. When another exit is merely faster, connections in use are kept.
+- **Devices stay online after updates.** Address mappings (Fake-IP) are kept across plugin restarts and updates.
+- **90 days of traffic statistics.** See daily usage and the most visited sites. They survive restarts.
+- **Not an open proxy.** LAN devices that connect straight to the forwarding port are refused.
+- **X25519MLKEM768 for REALITY.** When a node asks for it, the handshake also sends an ML-KEM hybrid key share.
+- **No sensitive details in the console.** The status sent to the console leaves out subscription URLs, server addresses and the full configuration.
 
-![Proxy traffic, exit regions, and usage statistics](docs/assets/proxy-traffic.png)
+Everything ZTEClash already had is still here: subscription import, node latency tests, proxy groups (manual, automatic, fallback, load balance), domain and IP rules, and the Fake-IP and Redir-Host DNS modes.
 
-Only the Nebula MAX (SR1010) has had substantial hardware testing. Other models remain unconfirmed. Device rate limits and scheduled blocking still need hardware validation.
+See [Features](docs/FEATURES.en.md) for usage and limits.
 
-## Install and update
+![Proxy groups, current exit and candidate nodes](docs/assets/proxy-groups.png)
 
-Back up the router configuration and retain working packages. KNet has no one-click installer yet. For initial access, see the [ZTEPlus](https://github.com/MiohalationM/zteplus) documentation.
+![Rules, automatic updates and rule hits](docs/assets/proxy-rules.png)
 
-1. Manually select the **KNet base package** for your model in the upstream toolbox.
-2. Open the base management address, set a password or sign in, then upload `knet-console-0.8.0.kpkg` on the recovery page. Start a trial. The UI confirms automatically after loading or falls back after 120 seconds.
-3. For proxy support, import `zteclash-1.0.5-arm64.kpkg` locally in plugin management, configure it and enable it.
+![Proxy traffic, exit regions and usage statistics](docs/assets/proxy-traffic.png)
 
-Update the base first, then import and try the new UI. Update plugins separately. Both UI and plugin packages use `.kpkg` and also accept `.rpkg`. A KNet update feed and curated plugin list are planned.
+Nodes and figures in the screenshots are demo data.
 
-## Recovery
+## KNet has three parts
 
-Open `/ui/rescue` on the same management host. Sign in to inspect the fallback reason, reinstall or revert the UI, or disable all plugins. Use `/ui/default` to leave recovery in this browser. If recovery also fails, check local connectivity and the base service.
+| Part | Repository | Required | Depends on | Version | License |
+| --- | --- | --- | --- | --- | --- |
+| Base | [kongjue/knet](https://github.com/kongjue/knet) | Required | 星云 MAX; installed with the toolbox in the knet repository's `companion/` | 0.8.1 (compatibility version 2.3.7) | GPL-3.0 |
+| Console | [kongjue/knet-console](https://github.com/kongjue/knet-console) | Recommended; without it you only have the rescue page | Base, compatibility version 2.3.7 or later, contract 1.x | 0.8.1 | MITNC-1.0 (source-available) |
+| Proxy plugin | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy) (**this repository**) | Optional | Base, compatibility version 2.2.0 or later; ARM64 | 1.0.5 (package ID `zteclash`) | GPL-3.0-only |
+
+Install in the order base → console → proxy plugin, and update in the same order. Use versions from the same batch: base 0.8.1, console 0.8.1, proxy plugin 1.0.5.
+
+## Compatibility
+
+The proxy plugin follows the base: the KNet base must be installed and the router must be ARM64. KNet is only developed and tried on the 星云 MAX (ZXSLC SR1010); other models have not been tested. See [knet compatibility](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md).
+
+## Install
+
+1. Install the base and the console first by following [knet install](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md). To have an AI assistant work through it with you, see [Install with AI](https://github.com/kongjue/knet/blob/main/docs/INSTALL-WITH-AI.en.md).
+2. In KNet Console open "面板设置 → 更新" (Panel settings → Updates). On the "代理插件" (proxy plugin) row click "选择安装包安装" (install from package) and choose `zteclash-1.0.5-arm64.kpkg` (`.rpkg` is accepted too). Settings are backed up before the install.
+3. Open the proxy page, import a subscription and choose an exit. Enable it once everything looks right.
+
+See [knet install, section 6](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md#6-optional-add-the-proxy-plugin) for details.
+
+## What has been tested
+
+On 2026-12-29 the maintainer confirmed the plugin runs normally on one 星云 MAX (SR1010). The changes above have unit tests but were not tested one by one on hardware.
+
+## Limits to know first
+
+- It only takes over IPv4 TCP. UDP and IPv6 do not go through this transparent proxy, not even in global mode.
+- ARM64 routers only.
+- If your LAN or VPN uses `198.18.0.0/16`, it will clash with Fake-IP.
+- Forwarded connections are opened again by the plugin and may not use the device's original dual WAN exit. With dual WAN, check the exit from one device first.
+
+## What we added or changed compared with upstream
+
+The comparison is the diff of the plugin source in the KNet branch against ZTEClash commit `2115e41`. KNet added online rule updates (`src/ruleset.rs`) and per-day traffic statistics (`src/stats.rs`). It changed exit retesting, forwarding, Fake-IP persistence, the REALITY handshake and the status API, added the `ml-kem` dependency, and changed the output format from `.rpkg` to `.kpkg`. The plugin's own web page is the same as upstream. See the per-file list in [Features](docs/FEATURES.en.md#compared-with-upstream).
+
+## Rescue
+
+If you lose internet after installing the plugin, click "停用全部插件" (disable all plugins) on the rescue page. When you are done, click "重新启用插件" (re-enable plugins). The management interface comes back, but the proxy plugin stays stopped until you start it again in the console. If the interface will not open either, change the address path to `/ui/rescue` to reach the rescue page. If nothing works, use the toolbox's "网络与插件救援". See [knet install, section 9](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md#9-when-something-goes-wrong).
+
+## FAQ
+
+**Why is the package still called zteclash?**　It keeps the package ID of upstream ZTEClash. The KNet base stops packages with the same ID from the plugin market from replacing it.
+
+**Can games and voice calls go through the proxy?**　They mostly use UDP, which does not go through this plugin.
+
+**What happens if a rule update fails?**　The rules in use stay. The built-in rules compiled into the program are always the fallback.
 
 ## Build from source
 
-Use PowerShell on Windows, Rust stable, Node.js and xz. Run `go build ./cmd/rpkg` in the base’s `src/zteplus` and place the Windows executable at `scripts/rpkg.exe` in this project. The script uses a local development key by default and writes to `dist/`.
+**The source has not been uploaded yet.** Once it is, you need Windows PowerShell, Rust stable, Node.js and xz. First run `go build ./cmd/rpkg` in the base's `src/zteplus` and put the resulting Windows tool at `scripts/rpkg.exe`. Supply an existing rpkg development key at `dist/dev-local.key` or with `-KeyPath`. The script never generates private keys. Output goes to `dist/`.
 
 ```powershell
 rustup target add aarch64-unknown-linux-musl
 ./scripts/pack.ps1
 ```
 
-## Source layout
+Source layout: `src/` is the Rust service, `assets/` is the plugin web page, `geosite/` is the rule data, `package/` is the package manifest, and `scripts/` holds the pack scripts.
 
-`src/` contains the Rust service, `assets/` the UI, `geosite/` rule data, `package/` the manifest and `scripts/` the packager.
+## Acknowledgements
 
-## License and origins
+- [ZTEClash](https://github.com/longwudf/zteplus-plugin-zteclash), by longwudf, GPL-3.0. KNet Proxy is a modified version of it. The proxy core, protocols and web page come from it.
+- Rule data: [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat). Its domain data is compiled from [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community), [felixonmars/dnsmasq-china-list](https://github.com/felixonmars/dnsmasq-china-list) and other projects. The license of the rule snapshot is to be verified.
+- Rust crates: [tokio](https://github.com/tokio-rs/tokio), [rustls](https://github.com/rustls/rustls), [quinn](https://github.com/quinn-rs/quinn), [h2](https://github.com/hyperium/h2), [serde](https://github.com/serde-rs/serde), the [RustCrypto](https://github.com/RustCrypto) crypto crates, [x25519-dalek](https://github.com/dalek-cryptography/curve25519-dalek), [blake3](https://github.com/BLAKE3-team/BLAKE3) and others.
+- The plugin platform comes from the KNet base, which is a modified version of ZTEPlus 2.3.7 (MiohalationM and contributors, GPL-3.0). See [knet's acknowledgements](https://github.com/kongjue/knet/blob/main/README.en.md#acknowledgements).
 
-Based on [ZTEClash](https://github.com/longwudf/zteplus-plugin-zteclash) 1.0.5 · longwudf · GPL-3.0-only · [LICENSE](LICENSE)
+Versions and licenses of dependencies are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-See the [changelog](CHANGELOG.md) for KNet changes.
+## License
 
-## Safety and disclaimer
+Released under [GPL-3.0-only](LICENSE), the same as upstream ZTEClash. Changes are recorded in the [changelog](CHANGELOG.md).
 
-Use only on your own equipment. Back up first and restrict management access to trusted networks. You assume the risk of outages or lost settings. This unofficial project is unaffiliated with and has no authorization or endorsement from ZTE, Ubiquiti or upstream authors.
+## Disclaimer
+
+Use it only on your own devices. Back up before installing, and expose the management interface only to trusted networks. Configuration mistakes can cut off your internet or lose settings, and you bear that risk. This is an unofficial project. It has no connection with ZTE, Ubiquiti or any of the upstream authors, and is not authorized or endorsed by them.
