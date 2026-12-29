@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ⚙️ 路由器基座、插件宿主、工具箱或新机型适配 → kongjue/knet
+    url: https://github.com/kongjue/knet/issues/new
+    about: 涉及 KNet 基座、安装工具箱或插件托管运行环境请提往基座仓库。
+  - name: 🖥️ 管理面板里的代理页面 UI 样式与交互 → kongjue/knet-console
+    url: https://github.com/kongjue/knet-console/issues/new
+    about: 仅涉及 KNet Console 里的代理界面展示与交互请提往面板仓库。
