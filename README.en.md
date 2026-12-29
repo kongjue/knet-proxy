@@ -5,13 +5,17 @@
   <img src="docs/assets/mark.svg" width="56" alt="KNet">
 </picture>
 
-# KNet Proxy
+# KNet Proxy · Manage traffic rules without reflashing your router
 
-**An optional rule-based proxy plugin for KNet: direct traffic stays direct, the rest goes through your proxy, and the rules update every day.**
+[Features](docs/FEATURES.en.md) · [Supported models](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md) · [Installation](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md) · [Install with AI](https://github.com/kongjue/knet/blob/main/docs/INSTALL-WITH-AI.en.md) · [AI adaptation guide](https://github.com/kongjue/knet/blob/main/docs/ADAPT-WITH-AI.en.md) · [Contribute](CONTRIBUTING.md)
 
-It runs on the [KNet base](https://github.com/kongjue/knet) and is managed in [KNet Console](https://github.com/kongjue/knet-console). It only takes over IPv4 TCP; UDP and IPv6 bypass it. The current version is 1.0.5.
+**Set rules once on the router to send traffic directly or through a proxy by domain or IP address.**
 
-> **Not publicly released.** There is no download yet and the source has not been uploaded.
+Compare latency across exits, choose one manually or let the router switch, and review daily traffic. Rules refresh every day. If a download or check fails, the previous rules stay in place. Only IPv4 TCP is handled. UDP and IPv6 keep their existing routes.
+
+We’re starting with ZTE routers and have run the plugin on the Nebula MAX (SR1010). Help us test memory use, forwarding performance and recovery after disconnects on more models.
+
+> **Private preview.** No public downloads yet. Hardware testing is limited to [one model and firmware version](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md).
 
 ## What it does
 

@@ -5,13 +5,17 @@
   <img src="docs/assets/mark.svg" width="56" alt="KNet">
 </picture>
 
-# KNet Proxy
+# KNet Proxy · 免刷机，在路由器上统一管理分流
 
-**KNet 的可选分流代理插件：该直连的直连，该走代理的走代理，规则每天自动更新。**
+[功能一览](docs/FEATURES.md) · [适配机型](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.md) · [安装教程](https://github.com/kongjue/knet/blob/main/docs/INSTALL.md) · [AI 安装](https://github.com/kongjue/knet/blob/main/docs/INSTALL-WITH-AI.md) · [AI 适配指引](https://github.com/kongjue/knet/blob/main/docs/ADAPT-WITH-AI.md) · [参与开发](CONTRIBUTING.md)
 
-它装在 [KNet 基座](https://github.com/kongjue/knet) 上，在 [KNet Console](https://github.com/kongjue/knet-console) 里管理。只接管 IPv4 TCP，UDP 和 IPv6 不经过它。当前版本 1.0.5。
+**在路由器上设一次规则，家里的设备就能按域名和 IP 选择直连或代理。**
 
-> **尚未公开发布。** 现在还没有下载地址，源码也没有上传。
+在面板里比较各个出口的延迟，选择自动切换或手动指定，再看每天用了多少流量。规则每天更新，下载或检查失败时沿用上一份。当前只处理 IPv4 TCP，UDP 和 IPv6 保持原来的路径。
+
+我们从中兴路由器开始，目前已在星云 MAX（SR1010）上运行。欢迎开发者一起验证更多机型的内存占用、转发性能和断线恢复。
+
+> **内测中，暂无公开下载。** 安装前请先核对[机型和固件版本](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.md)。
 
 ## 能做什么
 
