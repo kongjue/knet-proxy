@@ -1,21 +1,58 @@
-[中文](README.md)
+<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mark-dark.svg">
-  <img src="docs/assets/mark.svg" width="56" alt="KNet">
+  <img src="docs/assets/mark.svg" width="80" alt="KNet Proxy">
 </picture>
 
-# KNet Proxy · Manage traffic rules without reflashing your router
+<h1>KNet Proxy</h1>
 
-[Features](docs/FEATURES.en.md) · [Supported models](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md) · [Installation](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md) · [Install with AI](https://github.com/kongjue/knet/blob/main/docs/INSTALL-WITH-AI.en.md) · [AI adaptation guide](https://github.com/kongjue/knet/blob/main/docs/ADAPT-WITH-AI.en.md) · [Contribute](CONTRIBUTING.md)
+<h3>Manage traffic rules without reflashing your router</h3>
+
+<p>
+  <img src="https://img.shields.io/badge/version-1.0.5_preview-2563eb?style=flat-square" alt="Version 1.0.5 preview">
+  <a href="https://github.com/kongjue/knet/blob/main/README.en.md"><img src="https://img.shields.io/badge/optional_plugin-KNet_base_%26_console-059669?style=flat-square" alt="Optional plugin for KNet base and console"></a>
+  <img src="https://img.shields.io/badge/scope-IPv4_TCP_%C2%B7_ARM64-475569?style=flat-square" alt="IPv4 TCP ARM64">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-0f172a?style=flat-square" alt="GPL-3.0-only"></a>
+</p>
+
+<p>
+  <a href="README.md">简体中文</a> · <strong>English</strong>
+</p>
+
+<p>
+  <a href="https://github.com/kongjue/knet/blob/main/README.en.md">KNet Base</a> ·
+  <a href="https://github.com/kongjue/knet-console/blob/main/README.en.md">KNet Console</a> ·
+  <a href="docs/FEATURES.en.md">Features</a> ·
+  <a href="https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md">Supported models</a> ·
+  <a href="https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md">Installation</a> ·
+  <a href="https://github.com/kongjue/knet/blob/main/docs/INSTALL-WITH-AI.en.md">Install with AI</a> ·
+  <a href="https://github.com/kongjue/knet/blob/main/docs/ADAPT-WITH-AI.en.md">AI adaptation guide</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
+<br>
+
+<img src="docs/assets/proxy-groups.png" width="880" alt="Proxy groups, current exit and candidate nodes">
+<br>
+<sub>Manage proxy groups, active exits and node latency inside KNet Console (demo data)</sub>
+
+</div>
+
+<br>
 
 **Set rules once on the router to send traffic directly or through a proxy by domain or IP address.**
 
 Compare latency across exits, choose one manually or let the router switch, and review daily traffic. Rules refresh every day. If a download or check fails, the previous rules stay in place. Only IPv4 TCP is handled. UDP and IPv6 keep their existing routes.
 
-We’re starting with ZTE routers and have run the plugin on the Nebula MAX (SR1010). Help us test memory use, forwarding performance and recovery after disconnects on more models.
+We’re starting with ZTE routers and have run the plugin on the Nebula MAX (ZXSLC SR1010). Help us test memory use, forwarding performance and recovery after disconnects on more models—see the [AI adaptation guide](https://github.com/kongjue/knet/blob/main/docs/ADAPT-WITH-AI.en.md).
 
-> **Private preview.** No public downloads yet. Hardware testing is limited to [one model and firmware version](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md).
+> [!IMPORTANT]
+> **Optional plugin:** This repository is an optional rule-based proxy plugin for KNet. It **runs on the [KNet base (kongjue/knet)](https://github.com/kongjue/knet/blob/main/README.en.md) and is managed in the companion [KNet Console (kongjue/knet-console)](https://github.com/kongjue/knet-console/blob/main/README.en.md)**. Install the base and console pair first.
+>
+> **Private preview.** No public downloads or source yet. Hardware testing is limited to [one model and firmware version](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md).
+
+---
 
 ## What it does
 
@@ -31,39 +68,61 @@ We’re starting with ZTE routers and have run the plugin on the Nebula MAX (SR1
 
 See [Features](docs/FEATURES.en.md) for usage and limits.
 
-![Proxy groups, current exit and candidate nodes](docs/assets/proxy-groups.png)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/assets/proxy-rules.png" alt="Rules, automatic updates and rule hits"><br>
+      <sub>Routing rules, daily updates and hit statistics</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/assets/proxy-traffic.png" alt="Proxy traffic, exit regions and usage statistics"><br>
+      <sub>Proxy traffic, exit regions and 90-day usage</sub>
+    </td>
+  </tr>
+</table>
 
-![Rules, automatic updates and rule hits](docs/assets/proxy-rules.png)
+<p align="center"><sub>Nodes and figures in the screenshots are demo data</sub></p>
 
-![Proxy traffic, exit regions and usage statistics](docs/assets/proxy-traffic.png)
+---
 
-Nodes and figures in the screenshots are demo data.
+## How it fits with the KNet base and console
 
-## KNet has three parts
+```text
+Router stock firmware (kept intact)
+  └── KNet base (core service & rescue page, required)
+        ├── KNet Console (companion dashboard, required for daily UI)
+        └── KNet Proxy   (this repo: optional rule-based proxy plugin)
+```
 
-| Part | Repository | Required | Depends on | Version | License |
-| --- | --- | --- | --- | --- | --- |
-| Base | [kongjue/knet](https://github.com/kongjue/knet) | Required | 星云 MAX; installed with the toolbox in the knet repository's `companion/` | 0.8.1 (compatibility version 2.3.7) | GPL-3.0 |
-| Console | [kongjue/knet-console](https://github.com/kongjue/knet-console) | Recommended; without it you only have the rescue page | Base, compatibility version 2.3.7 or later, contract 1.x | 0.8.1 | MITNC-1.0 (source-available) |
-| Proxy plugin | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy) (**this repository**) | Optional | Base, compatibility version 2.2.0 or later; ARM64 | 1.0.5 (package ID `zteclash`) | GPL-3.0-only |
+| Part | Repository | Role & requirement | Depends on & version | License |
+| --- | --- | --- | --- | --- |
+| **Base** | [kongjue/knet](https://github.com/kongjue/knet/blob/main/README.en.md) | **Required**: core service & rescue page; installed via knet's `companion/` toolbox | Nebula MAX; version **0.8.1** (compatibility 2.3.7) | GPL-3.0 |
+| **Console** | [kongjue/knet-console](https://github.com/kongjue/knet-console/blob/main/README.en.md) | **Required for daily UI**: manages the router and this proxy plugin | KNet base ≥ 2.3.7, contract 1.x; version **0.8.1** | MITNC-1.0 (source-available) |
+| **Proxy plugin** | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy/blob/main/README.en.md) (**this repository**) | **Optional**: rule-based proxy add-on | KNet base ≥ 2.2.0, ARM64; version **1.0.5** (package ID `zteclash`) | GPL-3.0-only |
 
-Install in the order base → console → proxy plugin, and update in the same order. Use versions from the same batch: base 0.8.1, console 0.8.1, proxy plugin 1.0.5.
+Install and update in the order **base → console → proxy plugin**. Keep versions matched: base `0.8.1`, console `0.8.1`, proxy plugin `1.0.5`.
+
+---
 
 ## Compatibility
 
-The proxy plugin follows the base: the KNet base must be installed and the router must be ARM64. KNet is only developed and tried on the 星云 MAX (ZXSLC SR1010); other models have not been tested. See [knet compatibility](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md).
+The proxy plugin follows the base: the [KNet base](https://github.com/kongjue/knet/blob/main/README.en.md) must be installed and the router must be ARM64. KNet is only developed and tried on the Nebula MAX (ZXSLC SR1010); other models have not been tested. See [knet compatibility](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md).
+
+---
 
 ## Install
 
-1. Install the base and the console first by following [knet install](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md). To have an AI assistant work through it with you, see [Install with AI](https://github.com/kongjue/knet/blob/main/docs/INSTALL-WITH-AI.en.md).
+1. Install the **[KNet base](https://github.com/kongjue/knet/blob/main/README.en.md)** and **[KNet Console](https://github.com/kongjue/knet-console/blob/main/README.en.md)** pair first by following [knet install](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md) (or [Install with AI](https://github.com/kongjue/knet/blob/main/docs/INSTALL-WITH-AI.en.md)).
 2. In KNet Console open "面板设置 → 更新" (Panel settings → Updates). On the "代理插件" (proxy plugin) row click "选择安装包安装" (install from package) and choose `zteclash-1.0.5-arm64.kpkg` (`.rpkg` is accepted too). Settings are backed up before the install.
 3. Open the proxy page, import a subscription and choose an exit. Enable it once everything looks right.
 
 See [knet install, section 6](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md#6-optional-add-the-proxy-plugin) for details.
 
+---
+
 ## What has been tested
 
-On 2026-12-29 the maintainer confirmed the plugin runs normally on one 星云 MAX (SR1010). The changes above have unit tests but were not tested one by one on hardware.
+On 2026-12-29 the maintainer confirmed the plugin runs normally on one Nebula MAX (ZXSLC SR1010). The changes above have unit tests but were not tested one by one on hardware.
 
 ## Limits to know first
 
@@ -76,6 +135,8 @@ On 2026-12-29 the maintainer confirmed the plugin runs normally on one 星云 MA
 
 If you lose internet after installing the plugin, click "停用全部插件" (disable all plugins) on the rescue page. When you are done, click "重新启用插件" (re-enable plugins). The management interface comes back, but the proxy plugin stays stopped until you start it again in the console. If the interface will not open either, change the address path to `/ui/rescue` to reach the rescue page. If nothing works, use the toolbox's "网络与插件救援". See [knet install, section 9](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md#9-when-something-goes-wrong).
 
+---
+
 ## FAQ
 
 **Why is the package called zteclash?**　It is an inherited package ID; see [Origins and changes](#origins-and-changes). The KNet base stops packages with the same ID from the plugin market from replacing it.
@@ -83,6 +144,8 @@ If you lose internet after installing the plugin, click "停用全部插件" (di
 **Can games and voice calls go through the proxy?**　They mostly use UDP, which does not go through this plugin.
 
 **What happens if a rule update fails?**　The rules in use stay. The built-in rules compiled into the program are always the fallback.
+
+---
 
 ## Build from source
 
@@ -94,6 +157,8 @@ rustup target add aarch64-unknown-linux-musl
 ```
 
 Source layout: `src/` is the Rust service, `assets/` is the plugin web page, `geosite/` is the rule data, `package/` is the package manifest, and `scripts/` holds the pack scripts.
+
+---
 
 ## Origins and changes
 
