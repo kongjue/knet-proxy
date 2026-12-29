@@ -50,7 +50,7 @@
 > [!IMPORTANT]
 > **可选扩展插件：** 本仓库是 KNet 的可选分流代理插件，**运行在 [KNet 基座（kongjue/knet）](https://github.com/kongjue/knet) 上，并在配套的 [KNet Console（kongjue/knet-console）](https://github.com/kongjue/knet-console) 面板里配置与管理**。使用前请先成套安装基座和面板。
 >
-> **准备公开发布（1.0.5，配套 KNet 0.8.2）。** 安装前请先核对 [机型和固件版本](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.md)。
+> **已公开发布 [v1.0.5](https://github.com/kongjue/knet-proxy/releases/latest)（配套 KNet 0.8.2）。** 安装前请先核对 [机型和固件版本](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.md)。
 
 ---
 

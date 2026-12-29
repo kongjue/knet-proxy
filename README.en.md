@@ -50,7 +50,7 @@ We’re starting with ZTE routers and have run the plugin on the Nebula MAX (ZXS
 > [!IMPORTANT]
 > **Optional plugin:** This repository is an optional rule-based proxy plugin for KNet. It **runs on the [KNet base (kongjue/knet)](https://github.com/kongjue/knet/blob/main/README.en.md) and is managed in the companion [KNet Console (kongjue/knet-console)](https://github.com/kongjue/knet-console/blob/main/README.en.md)**. Install the base and console pair first.
 >
-> **Release candidate (1.0.5, for KNet 0.8.2).** Hardware testing is currently limited to [one model and firmware version](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md).
+> **Released: [v1.0.5](https://github.com/kongjue/knet-proxy/releases/latest) (for KNet 0.8.2).** Hardware testing is currently limited to [one model and firmware version](https://github.com/kongjue/knet/blob/main/docs/COMPATIBILITY.en.md).
 
 ---
 
