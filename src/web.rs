@@ -301,11 +301,12 @@ async fn dispatch_inner(req: &HttpRequest, state: &Arc<AppState>) -> (u16, serde
         }
         // The console's latency icons: each site through the exit its own rule picks.
         ("GET", "/api/latency") => {
-            let (google, github) = tokio::join!(
+            let (google, github, openai) = tokio::join!(
                 site_latency(state, "google", "https://www.google.com/generate_204"),
                 site_latency(state, "github", "https://github.com/robots.txt"),
+                site_latency(state, "openai", "https://api.openai.com/robots.txt"),
             );
-            let sites: Vec<_> = [google, github].into_iter().flatten().collect();
+            let sites: Vec<_> = [google, github, openai].into_iter().flatten().collect();
             ok_resp(serde_json::json!({ "sites": sites }))
         }
         ("GET", "/api/events") => {
