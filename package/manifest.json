@@ -1,14 +1,13 @@
 {
   "format": 1,
   "id": "zteclash",
-  "name": "ZTEClash",
-  "version": "1.1.1",
-  "revision": 22,
+  "name": "KNet Proxy",
+  "version": "1.1.2",
+  "revision": 23,
   "min_host_version": "2.2.0",
-  "author": "longwudf",
-  "homepage": "https://github.com/longwudf/zteplus-plugin-zteclash",
+  "author": "KNet",
+  "homepage": "https://github.com/kongjue/knet-proxy",
   "description": "纯 Rust 轻量级全屋透明代理与智能分流插件，集成多协议出站、策略组路由、DNS 管理与 Web 控制面板。",
-  "icon": "assets/icon.svg",
   "kind": "service",
   "arch": "arm64",
   "entry": "bin/zteclash",
@@ -52,7 +51,7 @@
     "auto_port": true,
     "path": "/",
     "mount": "menu",
-    "title": "ZTEClash",
+    "title": "KNet Proxy",
     "device_action": {
       "label": "代理分流",
       "path": "/#mac={mac}"

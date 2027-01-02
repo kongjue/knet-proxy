@@ -1,11 +1,11 @@
 [package]
 name = "zteclash"
-version = "1.1.1"
+version = "1.1.2"
 edition = "2021"
-authors = ["longwudf <https://github.com/longwudf>"]
+authors = ["KNet <https://github.com/kongjue/knet-proxy>"]
 license = "GPL-3.0-only"
-repository = "https://github.com/longwudf/zteplus-plugin-zteclash"
-description = "ZTEClash — Pure Rust zero-GC ultra-light transparent proxy and smart routing engine for ZTEPlus routers"
+repository = "https://github.com/kongjue/knet-proxy"
+description = "KNet Proxy — Pure Rust zero-GC ultra-light transparent proxy and smart routing plugin for KNet routers"
 
 [dependencies]
 rillroute-core = { path = "vendor/rillroute-core", default-features = false, features = ["yaml", "dns", "redirect", "quic", "embedded-geosite", "udp", "reality", "vision"] }
