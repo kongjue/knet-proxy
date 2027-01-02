@@ -58,7 +58,13 @@
 .\scripts\pack.ps1
 ```
 
-产物位于 `dist/zteclash-1.0.5-arm64.kpkg`、`dist/zteclash.pub` 与 `dist/SHA256SUMS.txt`。
+产物位于 `dist/zteclash-1.1.1-beta.1-arm64.kpkg`、`dist/zteclash.pub` 与 `dist/SHA256SUMS.txt`。
+
+## 1.1.x 升级说明
+
+插件当前内嵌固定版本 `rillroute-core v0.7.2`（`GPL-3.0-only`），并保留全部 KNet 安全与持久化补丁。升级测试前请先备份数据目录下的 `config.json`。旧订阅没有 `nameserver-policy` 时使用空策略，重新获取订阅后写入；每个来源的 `dns.nameserver-policy` 仅用于该来源节点的入口解析（含展开的节点提供方），不改写全局局域网 DNS 设置。
+
+不再支持已弃用的 Snell、ShadowTLS、明文 SS 及 SS 的 obfs TLS 模式；含此类节点的来源若需保留，请先停用该来源后再升级。清单 `memory_mb` 配额上限由 `24` 调整为 `64`（仅放宽 cgroup 峰值上限，常驻内存约 8–12 MiB）。
 
 ## 首页分流选择
 

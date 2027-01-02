@@ -660,6 +660,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2d35805454dc9f8662a98d6d61886ffe26bd465f5960e0e55345c70d5c0d2a9"
 dependencies = [
  "typenum",
+ "zeroize",
 ]
 
 [[package]]
@@ -898,6 +899,7 @@ dependencies = [
  "kem",
  "rand_core 0.6.4",
  "sha3",
+ "zeroize",
 ]
 
 [[package]]
@@ -1099,6 +1101,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "portable-atomic"
+version = "1.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85"
+
+[[package]]
 name = "potential_utf"
 version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1279,6 +1287,56 @@ checksum = "f8dd2a808d456c4a54e300a23e9f5a67e122c3024119acbfd73e3bf664491cb2"
 dependencies = [
  "hmac",
  "subtle",
+]
+
+[[package]]
+name = "rillroute-core"
+version = "0.7.2"
+dependencies = [
+ "aes",
+ "aes-gcm",
+ "base64",
+ "blake2",
+ "blake3",
+ "bytes",
+ "cfb-mode",
+ "chacha20poly1305",
+ "cipher",
+ "crc32fast",
+ "fnv",
+ "h2",
+ "hex",
+ "hkdf",
+ "hmac",
+ "http",
+ "hybrid-array",
+ "libc",
+ "md-5",
+ "ml-kem",
+ "percent-encoding",
+ "portable-atomic",
+ "quinn",
+ "quinn-proto",
+ "rand 0.8.8",
+ "regex-lite",
+ "rustls",
+ "rustls-pemfile",
+ "rustls-rustcrypto",
+ "ruzstd",
+ "serde",
+ "serde_json",
+ "serde_yaml_ng",
+ "sha1",
+ "sha2",
+ "socket2",
+ "tokio",
+ "tokio-rustls",
+ "url",
+ "uuid",
+ "webpki-roots 0.26.11",
+ "x25519-dalek",
+ "x509-parser",
+ "zeroize",
 ]
 
 [[package]]
@@ -2232,45 +2290,20 @@ checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[package]]
 name = "zteclash"
-version = "1.0.5"
+version = "1.1.1-beta.1"
 dependencies = [
- "aes",
- "aes-gcm",
  "base64",
- "blake2",
- "blake3",
- "bytes",
- "cfb-mode",
- "chacha20poly1305",
- "cipher",
- "crc32fast",
- "fnv",
- "h2",
  "hex",
- "hkdf",
- "hmac",
- "http",
- "md-5",
- "ml-kem",
  "percent-encoding",
- "quinn",
- "quinn-proto",
  "rand 0.8.8",
  "regex-lite",
+ "rillroute-core",
  "rustls",
- "rustls-pemfile",
- "rustls-rustcrypto",
  "ruzstd",
  "serde",
  "serde_json",
  "serde_yaml_ng",
- "sha1",
  "sha2",
  "tokio",
- "tokio-rustls",
  "url",
- "uuid",
- "webpki-roots 0.26.11",
- "x25519-dalek",
- "x509-parser",
 ]

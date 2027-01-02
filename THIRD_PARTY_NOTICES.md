@@ -8,7 +8,8 @@ This file lists the upstream projects, rule data and Rust dependencies used by K
 
 | 项目 / Project | 作者 / Author | 许可 / License | 用途 / Use |
 | --- | --- | --- | --- |
-| [ZTEClash](https://github.com/longwudf/zteplus-plugin-zteclash) 1.0.5，提交 / commit `2115e41` | longwudf | GPL-3.0 | KNet Proxy 是它的修改版 / KNet Proxy is a modified version of it |
+| [ZTEClash](https://github.com/longwudf/zteplus-plugin-zteclash) 1.1.1（rev 15），提交 / commit `92800b4` | longwudf | GPL-3.0-only | KNet Proxy 是它的修改版 / KNet Proxy is a modified version of it |
+| [rillroute-core](https://github.com/longwudf/rillroute) 0.7.2（tag `v0.7.2`） | longwudf | GPL-3.0-only | 透明转发、DNS、规则与多协议出站核心，内嵌于 `vendor/rillroute-core/` 并合入 KNet 安全与持久化补丁 / Core proxy/DNS/routing engine vendored in `vendor/rillroute-core/` with KNet safety & persistence patches |
 | ZTEPlus 2.3.7 插件平台 / plugin platform | MiohalationM 及贡献者 / and contributors | GPL-3.0 | 插件运行在 KNet 基座上，基座是它的修改版 / The plugin runs on the KNet base, a modified version of it |
 
 ## 规则数据 / Rule data
@@ -25,10 +26,11 @@ The rule snapshot lives in `geosite/` in the source, with paths, entry counts an
 
 ## 直接依赖 / Direct dependencies
 
-`Cargo.toml` 里声明的 39 个直接依赖。 / The 39 direct dependencies declared in `Cargo.toml`.
+根包 `Cargo.toml` 声明了 14 个直接依赖（含本地内嵌的 `rillroute-core`），其余协议与密码学依赖由 `vendor/rillroute-core/Cargo.toml` 引入。 / Root `Cargo.toml` declares 14 direct dependencies (including vendored `rillroute-core`); protocol and crypto crates are pulled in by `vendor/rillroute-core/Cargo.toml`.
 
 | Crate | 版本 / Version | 许可 / License |
 | --- | --- | --- |
+| rillroute-core | 0.7.2 (`vendor/rillroute-core`) | GPL-3.0-only |
 | tokio | 1.55.0 | MIT |
 | rustls | 0.23.49 | Apache-2.0 OR ISC OR MIT |
 | rustls-rustcrypto | 0.0.2-alpha | MIT OR Apache-2.0 |
@@ -58,6 +60,8 @@ The rule snapshot lives in `geosite/` in the source, with paths, entry counts an
 | blake3 | 1.8.9 | CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception |
 | blake2 | 0.10.6 | MIT OR Apache-2.0 |
 | ml-kem | 0.2.3 | Apache-2.0 OR MIT |
+| hybrid-array | 0.2.3 | MIT OR Apache-2.0 |
+| zeroize | 1.8.x | Apache-2.0 OR MIT |
 | x25519-dalek | 2.0.1 | BSD-3-Clause |
 | rand | 0.8.8 | MIT OR Apache-2.0 |
 | base64 | 0.22.1 | MIT OR Apache-2.0 |
@@ -68,12 +72,15 @@ The rule snapshot lives in `geosite/` in the source, with paths, entry counts an
 | fnv | 1.0.7 | Apache-2.0 / MIT |
 | crc32fast | 1.5.6 | MIT OR Apache-2.0 |
 | uuid | 1.30.0 | Apache-2.0 OR MIT |
+| libc | 0.2.192 (Linux target) | MIT OR Apache-2.0 |
+| socket2 | 0.6.7 (Linux target) | MIT OR Apache-2.0 |
+| portable-atomic | 1.15.0 (non-64-bit atomic targets) | Apache-2.0 OR MIT |
 
 ## 间接依赖 / Transitive dependencies
 
-`Cargo.lock` 共 232 个包（含插件本身）。本地缓存能查到的 208 个第三方包里，绝大多数是 MIT 和 Apache-2.0 双许可或其中之一。需要单独留意的：
+`Cargo.lock` 共 234 个包（含插件本身与内嵌 `rillroute-core`）。绝大多数第三方包是 MIT 和 Apache-2.0 双许可或其中之一。需要单独留意的：
 
-`Cargo.lock` has 232 packages (including the plugin itself). Of the 208 third-party crates found in the local cache, most are MIT and Apache-2.0 dual-licensed, or one of the two. These need separate attention:
+`Cargo.lock` has 234 packages (including the plugin itself and vendored `rillroute-core`). Most third-party crates are MIT and Apache-2.0 dual-licensed, or one of the two. These need separate attention:
 
 | 许可 / License | Crates |
 | --- | --- |

@@ -1,11 +1,12 @@
 //! Keeps the domain and IP rule sets current. The copies built into the binary
 //! stay as the fallback, so routing never depends on a download.
 use crate::config::DownloadOptions;
-use crate::geosite::{catalog, DomainSet, GeoCatalog, IpCidrSet};
+use crate::geosite::{catalog, DomainSet, GeoCatalog};
 use crate::outbound::Outbound;
-use crate::state::AppState;
+use crate::state::{AppState, IpCidrSet};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
+use std::future::Future;
 use std::net::SocketAddr;
 use std::path::Path;
 use std::sync::Arc;
@@ -100,12 +101,34 @@ async fn update(
     via: Option<&dyn Outbound>,
     now: i64,
 ) -> Result<usize, String> {
-    std::fs::create_dir_all(dir).map_err(|e| format!("保存规则失败: {e}"))?;
     let opts = DownloadOptions { follow_https: true, ..Default::default() };
+    update_with(cat, dir, via.is_some(), now, |url, proxied| {
+        let opts = opts.clone();
+        async move {
+            crate::sub::fetch_https(&url, &opts, dns, via.filter(|_| proxied))
+                .await
+                .map(|(raw, _)| raw)
+        }
+    })
+    .await
+}
+
+async fn update_with<F, Fut>(
+    cat: &GeoCatalog,
+    dir: &Path,
+    has_via: bool,
+    now: i64,
+    mut fetch: F,
+) -> Result<usize, String>
+where
+    F: FnMut(String, bool) -> Fut,
+    Fut: Future<Output = Result<Vec<u8>, String>>,
+{
+    std::fs::create_dir_all(dir).map_err(|e| format!("保存规则失败: {e}"))?;
     // Any of these can be unreachable for a while, so a failure moves on to the
     // next one and stays there. The CDN copies can be some hours older.
     let mut sources = Vec::new();
-    if via.is_some() {
+    if has_via {
         sources.extend([(RAW, true), (CDN, true), (RAW, true)]);
     }
     sources.extend([(FASTLY, false), (CDN, false)]);
@@ -117,8 +140,8 @@ async fn update(
         let raw = loop {
             let (base, proxied) = sources[source % sources.len()];
             let url = format!("{base}/{}", set.path);
-            match crate::sub::fetch_https(&url, &opts, dns, via.filter(|_| proxied)).await {
-                Ok((raw, _)) => break raw,
+            match fetch(url, proxied).await {
+                Ok(raw) => break raw,
                 Err(e) => errors.push(e.replace("订阅", "规则")),
             }
             source += 1;
@@ -189,18 +212,24 @@ impl AppState {
         tokio::spawn(async move {
             let via = {
                 let cfg = state.config.read().unwrap();
-                let (ob, _) = state.proxies.read().unwrap().resolve(&cfg.default_group, "");
+                let (ob, _) = state.engine.proxies().resolve(&cfg.default_group, "");
                 (cfg.enabled && !matches!(ob.kind(), "direct" | "reject" | "reject-drop")).then_some(ob)
             };
-            let result = update(catalog(), &dir, state.upstream_dns, via.as_deref(), now).await;
+            let result = state
+                .engine
+                .with_roots(update(catalog(), &dir, state.upstream_dns, via.as_deref(), now))
+                .await;
             let mut p = state.rule_sets.lock().unwrap();
             p.updating = false;
             p.error.clear();
             match result {
                 Ok(0) => {}
-                Ok(n) => state.telemetry.log("切换", "规则更新", &format!("已更新 {n} 组云端规则")),
+                Ok(n) => {
+                    state.reload_geoip();
+                    state.engine.telemetry().log("切换", "规则更新", &format!("已更新 {n} 组云端规则"));
+                }
                 Err(e) => {
-                    state.telemetry.log("警告", "规则更新", &format!("{e}，继续使用现有规则"));
+                    state.engine.telemetry().log("警告", "规则更新", &format!("{e}，继续使用现有规则"));
                     p.error = e;
                 }
             }
@@ -223,13 +252,13 @@ impl AppState {
     }
 
     /// Back to the built-in sets, and stays there until updates are turned on.
-    pub fn reset_rule_sets(self: &Arc<Self>) -> Result<(), String> {
+    pub async fn reset_rule_sets(self: &Arc<Self>) -> Result<(), String> {
         if self.rule_sets.lock().unwrap().updating {
             return Err("正在更新规则，请稍后再试".into());
         }
         let mut cfg = self.config.read().unwrap().clone();
         cfg.rules.geo_auto_update = false;
-        self.apply_config(cfg, true)?;
+        self.apply_config(cfg, true).await?;
         if let Some(dir) = catalog().dir() {
             for name in locked().keys() {
                 let _ = std::fs::remove_file(dir.join(format!("{name}.mrs")));
@@ -238,6 +267,7 @@ impl AppState {
         }
         self.rule_sets.lock().unwrap().error.clear();
         catalog().reload();
+        self.reload_geoip();
         Ok(())
     }
 }
@@ -259,8 +289,14 @@ mod tests {
     }
 
     async fn run(cat: &GeoCatalog, web: HashMap<String, Vec<u8>>, now: i64) -> Result<usize, String> {
-        let dns = "127.0.0.1:53".parse().unwrap();
-        crate::sub::TEST_RESPONSES.scope(web, update(cat, &cat.dir().unwrap(), dns, None, now)).await
+        update_with(cat, &cat.dir().unwrap(), false, now, |url, _| {
+            let res = web
+                .get(&url)
+                .cloned()
+                .ok_or_else(|| format!("mock 404: {url}"));
+            async move { res }
+        })
+        .await
     }
 
     #[tokio::test]

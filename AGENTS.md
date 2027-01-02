@@ -18,14 +18,13 @@ KNet 按职责拆分为三个仓库，动手前先核对目标是否在当前仓
 
 ## 2. 本仓库目录地图
 
-- `src/`：纯 Rust 透明代理与智能分流服务源码：
-  - `src/inbound.rs`：透明入站转发与防直连校验；
-  - `src/groups.rs`：策略组调度、出口复测与切换连接保持；
-  - `src/ruleset.rs`、`src/rules.rs`、`src/geosite.rs`：规则在线更新、校验、回退与分流匹配；
-  - `src/dns.rs`、`src/state.rs`：DNS 解析、Fake-IP 映射持久化与运行状态恢复；
+- `src/`：纯 Rust 透明代理插件宿主与控制面源码：
+  - `src/main.rs`：入口、运行时环境与关停落盘；
+  - `src/state.rs`：宿主状态、配置原子保存、Fake-IP/流量缓存持久化、可重载 `geoip-cn.mrs` 与订阅调度；
+  - `src/ruleset.rs`：规则在线更新、全量校验、原子回退与内置后备；
   - `src/stats.rs`：按天汇总的 30/90 天流量统计；
-  - `src/sub.rs`、`src/reality.rs`、`src/outbound/`：订阅解析与多协议出站实现；
-  - `src/web.rs`：插件内置页接口与面向控制台的精简脱敏状态接口。
+  - `src/web.rs`：插件内置页接口与面向控制台的精简脱敏状态接口（`?view=console`、`/api/latency`、`/api/stats`、`/api/rules/geo*`）。
+- `vendor/rillroute-core/`：内嵌固定版本 `rillroute-core v0.7.2`（`GPL-3.0-only`）纯 Rust 转发/DNS/策略组/多协议出站核心，并包含 KNet 安全与持久化补丁（拒绝局域网直连转发端口、Fake-IP 持久化接口、`GeoCatalog` 外置目录与离线回退、精确流统计回调、出口复测与切换连接保持）。
 - `assets/`：插件自带独立管理页静态资源（`index.html`、`app.js`、`style.css`、`icon.svg`）。
 - `geosite/`：内置精简分流规则快照，作为规则在线更新失败时的离线后备。
 - `package/`：插件包清单（[`package/manifest.json`](package/manifest.json)，声明包 ID、权限、转发网段与内存预算）。
@@ -43,7 +42,7 @@ KNet 按职责拆分为三个仓库，动手前先核对目标是否在当前仓
 - **许可与包标识不变**：
   - 保持 [`LICENSE`](LICENSE) 与 [`Cargo.toml`](Cargo.toml) 的 `GPL-3.0-only` 许可声明；
   - 保持 [`package/manifest.json`](package/manifest.json) 中的包内 ID 为 `zteclash`，确保 KNet 基座的市场来源绑定与存量平滑升级不被破坏。
-- **资源预算与零隐私泄露**：遵循 ARM64 嵌入式低内存约束（`memory_mb: 24`、无 GC 与最小 release 体积）；严禁将私钥、真实订阅链接、节点密码/地址、个人域名访问记录或真实设备日志写入代码、测试或文档；测试须完全离线可运行。
+- **资源预算与零隐私泄露**：遵循 ARM64 嵌入式低内存约束（`memory_mb: 64` 仅作为 cgroup 峰值上限以应对高流量/多组测速与规则解压尖刺，常驻 RSS 约 8–12 MiB，无 GC 与最小 release 体积）；严禁将私钥、真实订阅链接、节点密码/地址、个人域名访问记录或真实设备日志写入代码、测试或文档；测试须完全离线可运行。
 
 ## 4. 提交前自检与 PR 要求
 
