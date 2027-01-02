@@ -32,10 +32,10 @@ fn main() {
         .nth(1)
         .is_some_and(|arg| arg == "--version")
     {
-        println!("ZTEClash {}", env!("CARGO_PKG_VERSION"));
+        println!("KNet Proxy {}", env!("CARGO_PKG_VERSION"));
         return;
     }
-    // Single-threaded Tokio runtime: ideal for ZTEPlus `cpu_affinity: "non_cpu0"` (single CPU1)
+    // Single-threaded Tokio runtime: ideal for KNet `cpu_affinity: "non_cpu0"` (single CPU1)
     // Connection limits are selected separately by the host resource profile.
     let rt = tokio::runtime::Builder::new_current_thread()
         .enable_all()
@@ -112,7 +112,7 @@ async fn async_main() -> std::io::Result<()> {
         .map_err(std::io::Error::other)?;
     eprintln!(
         concat!(
-            "ZTEClash ",
+            "KNet Proxy ",
             env!("CARGO_PKG_VERSION"),
             " starting, host CA loaded: {}"
         ),
@@ -156,7 +156,7 @@ async fn report(st2: &Arc<state::AppState>) {
     let mut iv = tokio::time::interval(Duration::from_secs(30));
     loop {
         iv.tick().await;
-        // Report sanitized concise status to ZTEPlus plugin card & MCP
+        // Report sanitized concise status to KNet plugin card & MCP
         let (enabled, mode, default_grp, active_exit) = {
             let cfg = st2.config.read().unwrap();
             let pm = st2.engine.proxies();
@@ -189,7 +189,7 @@ async fn report(st2: &Arc<state::AppState>) {
         .await;
     }
 }
-/// Push concise live status summary to ZTEPlus host API (`$RPKG_HOST_API/v1/summary`).
+/// Push concise live status summary to KNet host API (`$RPKG_HOST_API/v1/summary`).
 pub async fn report_host_summary(summary_text: String, metrics: Vec<(&str, String)>) {
     let Ok(base) = std::env::var("RPKG_HOST_API") else {
         return;
@@ -218,7 +218,7 @@ pub async fn report_host_summary(summary_text: String, metrics: Vec<(&str, Strin
     .await;
 }
 
-/// Fetch LAN device list from ZTEPlus host API (`$RPKG_HOST_API/v1/devices`).
+/// Fetch LAN device list from KNet host API (`$RPKG_HOST_API/v1/devices`).
 pub async fn fetch_host_devices() -> Vec<HostDevice> {
     let Ok(base) = std::env::var("RPKG_HOST_API") else {
         return Vec::new();

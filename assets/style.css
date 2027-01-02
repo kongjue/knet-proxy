@@ -1,5 +1,5 @@
-/* ZTEClash Web UI Design System
- * Isolated under .oc to prevent ZTEPlus rpkg-theme.css cascade collisions */
+/* KNet Proxy Web UI Design System
+ * Isolated under .oc to prevent host rpkg-theme.css cascade collisions */
 :root {
   --oc-ico-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3 7 10.7 11.5 5.3' fill='none' stroke='%23fff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --oc-ico-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.3 5.3 10.7 10.7 M10.7 5.3 5.3 10.7' fill='none' stroke='%23fff' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -288,7 +288,7 @@ html, body {
 .oc .badge.violet { background: var(--violet-a15); color: var(--violet); border-color: transparent; }
 .oc .badge.magenta { background: var(--magenta-a15); color: var(--magenta); border-color: transparent; }
 
-/* Strict Form Controls (higher specificity than ZTEPlus rpkg-theme.css!) */
+/* Strict Form Controls (higher specificity than host rpkg-theme.css!) */
 .oc input:not([type="checkbox"]):not([type="radio"]):not(.toggle),
 .oc select,
 .oc textarea {

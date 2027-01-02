@@ -41,7 +41,7 @@ KNet 按职责拆分为三个仓库，动手前先核对目标是否在当前仓
 - **向控制台输出严格脱敏**：面向 KNet Console 的精简状态接口只返回展示所需的脱敏摘要（出口、DNS 标志、策略组、节点名与延迟、订阅摘要等），**严禁包含订阅地址、节点密码/密钥、服务器地址、下载请求头或完整配置**。
 - **许可与包标识不变**：
   - 保持 [`LICENSE`](LICENSE) 与 [`Cargo.toml`](Cargo.toml) 的 `GPL-3.0-only` 许可声明；
-  - 保持 [`package/manifest.json`](package/manifest.json) 中的包内 ID 为 `zteclash`，确保 KNet 基座的市场来源绑定与存量平滑升级不被破坏。
+  - 保持 [`package/manifest.json`](package/manifest.json) 中的包内 ID 为 `knet-proxy`（自 v1.2.0 起从旧 ID `zteclash` 迁移），并通过 `provides` 声明 `{"capability": "proxy", "adapter": "knet-proxy/1"}`。
 - **资源预算与零隐私泄露**：遵循 ARM64 嵌入式低内存约束（`memory_mb: 64` 仅作为 cgroup 峰值上限以应对高流量/多组测速与规则解压尖刺，常驻 RSS 约 8–12 MiB，无 GC 与最小 release 体积）；严禁将私钥、真实订阅链接、节点密码/地址、个人域名访问记录或真实设备日志写入代码、测试或文档；测试须完全离线可运行。
 
 ## 4. 提交前自检与 PR 要求

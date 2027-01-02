@@ -54,7 +54,7 @@ REALITY nodes that set `support-x25519mlkem768` in the subscription link or conf
 The proxy panel of KNet Console reads a slim read-only status: current exit, DNS flags, rule preset, proxy groups, node names and latency, and a subscription summary. It does not return subscription URLs, node servers, download headers or the full configuration. The original full status API is unchanged.
 
 **`.kpkg` packages**　Local testing
-The output is `zteclash-1.0.5-arm64.kpkg`, keeping the `zteclash` ID; the base also accepts `.rpkg`. The KNet base stops packages with the same ID from the plugin market from replacing it.
+The output is `knet-proxy-<version>-arm64.kpkg` (starting from v1.2.0 the package ID migrated from `zteclash` to `knet-proxy`); the base also accepts `.rpkg`.
 
 ## Compared with upstream
 

@@ -98,7 +98,7 @@ Router stock firmware (kept intact)
 | --- | --- | --- | --- | --- |
 | **Base** | [kongjue/knet](https://github.com/kongjue/knet/blob/main/README.en.md) | **Required**: core service & rescue page; installed via knet's `companion/` toolbox | Nebula MAX; version **0.8.2** | GPL-3.0 |
 | **Console** | [kongjue/knet-console](https://github.com/kongjue/knet-console/blob/main/README.en.md) | **Required for daily UI**: manages the router and this proxy plugin | Pairs with **KNet base 0.8.x**; version **0.8.2** | MITNC-1.0 (source-available) |
-| **Proxy plugin** | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy/blob/main/README.en.md) (**this repository**) | **Optional**: rule-based proxy add-on | Pairs with **KNet base 0.8.x** (ARM64); version **1.0.5** (package ID `zteclash`) | GPL-3.0-only |
+| **Proxy plugin** | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy/blob/main/README.en.md) (**this repository**) | **Optional**: rule-based proxy add-on | Pairs with **KNet base** (ARM64); package ID `knet-proxy` (v1.2.0+) | GPL-3.0-only |
 
 Install and update in the order **base → console → proxy plugin**. Match product versions as a batch: base `0.8.2`, console `0.8.2`, proxy plugin `1.0.5`. (Internal plugin compatibility versions inside package manifests are satisfied automatically by the base.)
 
@@ -113,7 +113,7 @@ The proxy plugin follows the base: the [KNet base](https://github.com/kongjue/kn
 ## Install
 
 1. Install the **[KNet base](https://github.com/kongjue/knet/blob/main/README.en.md)** and **[KNet Console](https://github.com/kongjue/knet-console/blob/main/README.en.md)** pair first by following [knet install](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md) (or [Install with AI](https://github.com/kongjue/knet/blob/main/docs/INSTALL-WITH-AI.en.md)).
-2. In KNet Console open "面板设置 → 更新" (Panel settings → Updates). On the "代理插件" (proxy plugin) row click "选择安装包安装" (install from package) and choose `zteclash-1.0.5-arm64.kpkg` (`.rpkg` is accepted too). Settings are backed up before the install.
+2. In KNet Console open "面板设置 → 更新" (Panel settings → Updates). On the "代理插件" (proxy plugin) row click "选择安装包安装" (install from package) and choose `knet-proxy-<version>-arm64.kpkg` (`.rpkg` is accepted too). Settings are backed up before the install.
 3. Open the proxy page, import a subscription and choose an exit. Enable it once everything looks right.
 
 See [knet install, section 6](https://github.com/kongjue/knet/blob/main/docs/INSTALL.en.md#6-optional-add-the-proxy-plugin) for details.
@@ -139,7 +139,7 @@ If you lose internet after installing the plugin, click "停用全部插件" (di
 
 ## FAQ
 
-**Why is the package called zteclash?**　It is an inherited package ID; see [Origins and changes](#origins-and-changes). The KNet base stops packages with the same ID from the plugin market from replacing it.
+**Why were older packages called zteclash?**　Versions 1.0.x–1.1.x kept the inherited upstream package ID `zteclash` (see [Origins and changes](#origins-and-changes)). Starting from v1.2.0, the package ID migrated to `knet-proxy`.
 
 **Can games and voice calls go through the proxy?**　They mostly use UDP, which does not go through this plugin.
 
@@ -164,7 +164,7 @@ Source layout: `src/` is the Rust service, `assets/` is the plugin web page, `ge
 
 The comparison is the diff of the plugin source in the KNet branch against ZTEClash commit `2115e41`. KNet added online rule updates (`src/ruleset.rs`) and per-day traffic statistics (`src/stats.rs`). It changed exit retesting, forwarding, Fake-IP persistence, the REALITY handshake and the status API, added the `ml-kem` dependency, and changed the output format from `.rpkg` to `.kpkg`. The plugin's own web page is the same as upstream. See the per-file list in [Features](docs/FEATURES.en.md#compared-with-upstream).
 
-Subscription import, node latency tests, proxy groups, domain and IP rules, and the Fake-IP and Redir-Host DNS modes were already in ZTEClash. The plugin keeps its version number 1.0.5 and package ID `zteclash`.
+Subscription import, node latency tests, proxy groups, domain and IP rules, and the Fake-IP and Redir-Host DNS modes were already in ZTEClash. Earlier releases (1.0.5–1.1.2) kept the `zteclash` package ID; starting from 1.2.0 it migrated to `knet-proxy`.
 
 ## Acknowledgements
 

@@ -1,16 +1,16 @@
 {
   "format": 1,
-  "id": "zteclash",
+  "id": "knet-proxy",
   "name": "KNet Proxy",
-  "version": "1.1.2",
-  "revision": 23,
+  "version": "1.2.0",
+  "revision": 24,
   "min_host_version": "2.2.0",
   "author": "KNet",
   "homepage": "https://github.com/kongjue/knet-proxy",
   "description": "纯 Rust 轻量级全屋透明代理与智能分流插件，集成多协议出站、策略组路由、DNS 管理与 Web 控制面板。",
   "kind": "service",
   "arch": "arm64",
-  "entry": "bin/zteclash",
+  "entry": "bin/knet-proxy",
   "entry_mode": "xz_runtime",
   "reload": "sighup",
   "restart": "on_failure",
@@ -57,6 +57,12 @@
       "path": "/#mac={mac}"
     }
   },
+  "provides": [
+    {
+      "capability": "proxy",
+      "adapter": "knet-proxy/1"
+    }
+  ],
   "mcp": {
     "expose_status": true
   }

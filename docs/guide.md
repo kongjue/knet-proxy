@@ -1,12 +1,12 @@
-# ZTEClash 安装与使用
+# KNet Proxy 安装与使用
 
-[返回项目首页](../README.md) · [下载发布包](https://github.com/longwudf/zteplus-plugin-zteclash/releases/latest)
+[返回项目首页](../README.md) · [下载发布包](https://github.com/kongjue/knet-proxy/releases/latest)
 
 ## 安装插件
 
-1. 确认路由器使用 ARM64 架构，已安装 ZTEPlus 2.2.0 或更高版本。安装前请备份原有配置。
-2. 下载同一版本的 `.kpkg` 安装包（旧版本是 `.rpkg`）、`zteclash.pub` 和 `SHA256SUMS.txt`，核对安装包校验值。首次使用公钥时，请先确认来源。
-3. 登录 ZTEPlus，在 **插件中心** 上传 `.kpkg` 安装包（也支持 `.rpkg`）并启用。进入 **ZTEClash → 配置订阅**，导入自己的订阅或配置。
+1. 确认路由器使用 ARM64 架构，已安装 KNet 基座（或兼容的 2.2.0 及以上插件平台）。安装前请备份原有配置。
+2. 下载同一版本的 `.kpkg` 安装包（旧版本是 `.rpkg`）、`knet-proxy.pub` 和 `SHA256SUMS.txt`，核对安装包校验值。首次使用公钥时，请先确认来源。
+3. 登录 KNet Console，在 **面板设置 → 更新** 或 **插件中心** 上传 `.kpkg` 安装包（也支持 `.rpkg`）并启用。进入 **KNet Proxy → 配置订阅**，导入自己的订阅或配置。
 4. 打开 **控制面板** 选择出口，再从 **运行状态** 启用分流。
 
 ## 给电视设置直连
@@ -52,13 +52,13 @@
 
 ## 从源码构建 `.kpkg`
 
-前置依赖：Rust (`aarch64-unknown-linux-musl` + `rust-lld`)、Node.js、`xz`、以及 ZTEPlus 官方 `rpkg` 工具（放到 `scripts/rpkg.exe`）。
+前置依赖：Rust (`aarch64-unknown-linux-musl` + `rust-lld`)、Node.js、`xz`、以及 KNet 基座的 `rpkg` 工具（放到 `scripts/rpkg.exe`）。
 
 ```powershell
 .\scripts\pack.ps1
 ```
 
-产物位于 `dist/zteclash-1.1.1-beta.1-arm64.kpkg`、`dist/zteclash.pub` 与 `dist/SHA256SUMS.txt`。
+产物位于 `dist/knet-proxy-1.2.0-arm64.kpkg`、`dist/knet-proxy.pub` 与 `dist/SHA256SUMS.txt`。
 
 ## 1.1.x 升级说明
 

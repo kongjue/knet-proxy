@@ -1,5 +1,5 @@
 {
-  "name": "zteclash-regression",
+  "name": "knet-proxy-regression",
   "private": true,
   "scripts": {
     "test": "playwright test"

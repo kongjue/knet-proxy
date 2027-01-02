@@ -98,7 +98,7 @@
 | --- | --- | --- | --- | --- |
 | **基座** | [kongjue/knet](https://github.com/kongjue/knet) | **必需**：底层服务与救援页，用 knet 仓库 `companion/` 工具箱安装 | 星云 MAX；版本 **0.8.2** | GPL-3.0 |
 | **控制台（面板）** | [kongjue/knet-console](https://github.com/kongjue/knet-console) | **配套必需（日常使用）**：不装只有救援页，用于配置和管理代理 | 搭配 **KNet 基座 0.8.x**；版本 **0.8.2** | MITNC-1.0（源码可见） |
-| **代理插件** | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy)（**当前仓库**） | **可选**：按需安装的分流代理 | 搭配 **KNet 基座 0.8.x**（ARM64）；版本 **1.0.5**（包内编号 `zteclash`） | GPL-3.0-only |
+| **代理插件** | [kongjue/knet-proxy](https://github.com/kongjue/knet-proxy)（**当前仓库**） | **可选**：按需安装的分流代理 | 搭配 **KNet 基座**（ARM64）；包内编号 `knet-proxy`（v1.2.0+） | GPL-3.0-only |
 
 按 **基座 → 控制台 → 代理插件** 的顺序安装，更新也按这个顺序。日常只需按产品版本成套搭配：基座 `0.8.2`、控制台 `0.8.2`、代理插件 `1.0.5`。（安装包清单里的内部兼容协议版本由基座自动提供，无需用户关心。）
 
@@ -113,7 +113,7 @@
 ## 安装
 
 1. 先按 [knet 安装说明](https://github.com/kongjue/knet/blob/main/docs/INSTALL.md) 成套装好 **[KNet 基座](https://github.com/kongjue/knet)** 和 **[KNet Console 面板](https://github.com/kongjue/knet-console)**（想让 AI 助手陪你装，见 [AI 安装](https://github.com/kongjue/knet/blob/main/docs/INSTALL-WITH-AI.md)）。
-2. 在 KNet Console 打开“面板设置 → 更新”，在“代理插件”一行点“选择安装包安装”，选 `zteclash-1.0.5-arm64.kpkg`（也接受 `.rpkg`）。安装前会自动备份设置。
+2. 在 KNet Console 打开“面板设置 → 更新”，在“代理插件”一行点“选择安装包安装”，选 `knet-proxy-<版本>-arm64.kpkg`（也接受 `.rpkg`）。安装前会自动备份设置。
 3. 装好后打开代理页面，导入订阅、选出口，确认无误再启用。
 
 详细步骤见 [knet 安装说明第 6 节](https://github.com/kongjue/knet/blob/main/docs/INSTALL.md#6-可选导入代理插件)。
@@ -139,7 +139,7 @@
 
 ## 常见问题
 
-**为什么安装包叫 zteclash？**　这是沿用的包内编号，见 [来源与改动](#来源与改动)。KNet 基座会阻止插件市场里同编号的包替换它。
+**旧版安装包为什么叫 zteclash？**　v1.0.x–v1.1.x 曾沿用上游包内编号 `zteclash`（见 [来源与改动](#来源与改动)）；自 v1.2.0 起包内编号已迁移为 `knet-proxy`。
 
 **游戏和语音能走代理吗？**　大多用 UDP，不经过这个插件。
 
@@ -164,7 +164,7 @@ rustup target add aarch64-unknown-linux-musl
 
 对比依据是 KNet 分支里的插件源码相对 ZTEClash 提交 `2115e41` 的差异。新增了规则在线更新（`src/ruleset.rs`）和按天流量统计（`src/stats.rs`），改了出口复测、转发、Fake-IP 持久化、REALITY 握手和状态接口，新增依赖 `ml-kem`，输出格式从 `.rpkg` 改为 `.kpkg`。插件自带的网页和上游相同。逐个文件的清单见 [功能说明](docs/FEATURES.md#和上游相比)。
 
-导入订阅、测节点延迟、策略组、按域名和 IP 分流，以及 Fake-IP 和 Redir-Host 两种 DNS 模式，是 ZTEClash 原有的功能。插件沿用它的版本号 1.0.5 和包内编号 `zteclash`。
+导入订阅、测节点延迟、策略组、按域名和 IP 分流，以及 Fake-IP 和 Redir-Host 两种 DNS 模式，是 ZTEClash 原有的功能。早期版本（1.0.5–1.1.2）沿用了包内编号 `zteclash`，自 1.2.0 起迁移为 `knet-proxy`。
 
 ## 致谢
 

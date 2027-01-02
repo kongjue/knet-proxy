@@ -92,7 +92,7 @@ async fn handle_http_conn(mut stream: TcpStream, state: Arc<AppState>) -> io::Re
             "/api/config/export.yaml" => {
                 let yaml = export_clash_yaml(&state);
                 let hdr = format!(
-                    "HTTP/1.1 200 OK\r\nContent-Type: text/yaml; charset=utf-8\r\nContent-Disposition: attachment; filename=\"zteclash-config.yaml\"\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
+                    "HTTP/1.1 200 OK\r\nContent-Type: text/yaml; charset=utf-8\r\nContent-Disposition: attachment; filename=\"knet-proxy-config.yaml\"\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
                     yaml.len()
                 );
                 stream.write_all(hdr.as_bytes()).await?;
@@ -1763,7 +1763,7 @@ async fn dispatch_inner(req: &HttpRequest, state: &Arc<AppState>) -> (u16, serde
                 allowed_client: input.allowed_client.trim().to_string(),
                 require_auth: input.require_auth,
                 username: if input.username.trim().is_empty() {
-                    "zteclash".into()
+                    "knet-proxy".into()
                 } else {
                     input.username.trim().to_string()
                 },
@@ -1839,7 +1839,7 @@ async fn dispatch_inner(req: &HttpRequest, state: &Arc<AppState>) -> (u16, serde
 
         // ---- Clash / Mihomo External Controller Compatible API ----
         ("GET", "/version") => ok_resp(serde_json::json!({
-            "version": concat!("ZTEClash ", env!("CARGO_PKG_VERSION")),
+            "version": concat!("KNet Proxy ", env!("CARGO_PKG_VERSION")),
             "meta": true,
             "premium": true,
         })),
@@ -2123,7 +2123,7 @@ async fn build_status_json(state: &Arc<AppState>) -> (u16, serde_json::Value) {
     ok_resp(serde_json::json!({
         "version": env!("CARGO_PKG_VERSION"),"listeners":listeners,
         "active_source_id": cfg.active_source_id,
-        "engine": "ZTEClash Pure Rust (Zero-GC)",
+        "engine": "KNet Proxy Pure Rust (Zero-GC)",
         "enabled": cfg.enabled,
         "mode": cfg.mode,
         "default_group": cfg.default_group,
@@ -2216,7 +2216,7 @@ fn build_support_report(state: &Arc<AppState>) -> serde_json::Value {
     }
     let events = state.engine.telemetry().get_events(0);
     let md = format!(
-        concat!("# ZTEClash 脱敏诊断报告\n\n- 版本: ", env!("CARGO_PKG_VERSION"), " (Pure Rust Static)\n- 档位: {} (槽位上限 {})\n- 运行模式: {} (启用: {})\n- 常驻内存 RSS: {:.2} MiB (峰值 {:.2} MiB)\n- 订阅数: {} · 节点数: {} · 策略组: {} · 自定义规则: {}\n- 协议分布: {:?}\n- 连接统计: 活跃 {}, 累计 {}, 失败 {}, 满槽拒绝 {}, 空闲回收 {}\n- DNS 统计: 虚拟解析 {}, 真实解析 {}, 缓存命中 {}, 失败 {}\n- 宿主根证书已加载: {}\n- 最近事件数: {}\n"),
+        concat!("# KNet Proxy 脱敏诊断报告\n\n- 版本: ", env!("CARGO_PKG_VERSION"), " (Pure Rust Static)\n- 档位: {} (槽位上限 {})\n- 运行模式: {} (启用: {})\n- 常驻内存 RSS: {:.2} MiB (峰值 {:.2} MiB)\n- 订阅数: {} · 节点数: {} · 策略组: {} · 自定义规则: {}\n- 协议分布: {:?}\n- 连接统计: 活跃 {}, 累计 {}, 失败 {}, 满槽拒绝 {}, 空闲回收 {}\n- DNS 统计: 虚拟解析 {}, 真实解析 {}, 缓存命中 {}, 失败 {}\n- 宿主根证书已加载: {}\n- 最近事件数: {}\n"),
         state.profile_name,
         state.slot_capacity,
         cfg.mode.as_str(),
@@ -2547,7 +2547,7 @@ fn export_clash_yaml(state: &Arc<AppState>) -> String {
     let cfg = state.config.read().unwrap().clone();
     let pm = state.engine.proxies();
     let mut y = String::with_capacity(4096);
-    y.push_str("# Exported by ZTEClash\n");
+    y.push_str("# Exported by KNet Proxy\n");
     y.push_str(&format!("mixed-port: {}\n", cfg.mixed.port));
     y.push_str(&format!("allow-lan: {}\n", cfg.mixed.allow_lan));
     y.push_str(&format!("mode: {}\n", cfg.mode.as_str()));
@@ -3330,7 +3330,7 @@ mod routing_and_refresh_tests {
                     "allow_lan": true,
                     "allowed_client": "",
                     "require_auth": false,
-                    "username": "zteclash",
+                    "username": "knet-proxy",
                     "use_rules": true,
                     "exit_target": ""
                 }),

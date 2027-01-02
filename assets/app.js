@@ -8,7 +8,7 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
 
-  // Strictly relative API calls ("./api/...") for ZTEPlus reverse-proxy compatibility
+  // Strictly relative API calls ("./api/...") for KNet/rpkg reverse-proxy compatibility
   async function api(endpoint, body) {
     const url = "./api/" + endpoint.replace(/^\/+/, "");
     const opts =
@@ -262,12 +262,12 @@
 
   function renderOverview() {
     if (!state) return;
-    $("coreVer").textContent = "v" + (state.version || "1.1.1-beta.1");
+    $("coreVer").textContent = "v" + (state.version || "1.2.0");
     $("hdrMeta").textContent = `${state.profile}档 (${state.slot_capacity} 槽) · 上游 DNS ${state.upstream_dns} · CA ${state.roots_loaded ? "已加载" : "内置"}`;
     const modeZh = state.mode === "global" ? "全局模式" : state.mode === "direct" ? "直连模式" : "规则模式";
     $("annText").textContent = state.enabled
-      ? `ZTEClash 运行中 · ${state.dns.fake_ip ? "Fake-IP" : "Redir-Host"} · ${modeZh}`
-      : "ZTEClash 未运行（当前全屋直连）";
+      ? `KNet Proxy 运行中 · ${state.dns.fake_ip ? "Fake-IP" : "Redir-Host"} · ${modeZh}`
+      : "KNet Proxy 未运行（当前全屋直连）";
     $("annChain").textContent = (state.active_chain || ["DIRECT"]).join(" → ");
 
     paintControls();
@@ -1627,7 +1627,7 @@
         const r = await api("mixed/save", {
           enabled: $("mixEnabled").checked, port: Number($("mixPort").value) || 7890,
           allow_lan: $("mixScope").value === "lan", allowed_client: $("mixClient").value.trim(),
-          require_auth: $("mixAuth").checked, username: "zteclash", rotate_password: !!rotate,
+          require_auth: $("mixAuth").checked, username: (state && state.mixed && state.mixed.username) || "knet-proxy", rotate_password: !!rotate,
           use_rules: $("mixRoute").value === "rules", exit_target: "",
         });
         if (r.password) { $("mixPassBox").hidden = false; $("mixPassVal").textContent = r.password; }
@@ -1913,7 +1913,7 @@
     $("btnCfgExportYaml").onclick = () => {
       const a = document.createElement("a");
       a.href = "./api/config/export.yaml";
-      a.download = "zteclash-config.yaml";
+      a.download = "knet-proxy-config.yaml";
       a.click();
     };
     $("btnCfgDownload").onclick = async () => {
@@ -1921,7 +1921,7 @@
         const r = await api("config/raw");
         const blob = new Blob([JSON.stringify(r.config, null, 2)], { type: "application/json" });
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob); a.download = "zteclash-config.json"; a.click();
+        a.href = URL.createObjectURL(blob); a.download = "knet-proxy-config.json"; a.click();
       } catch (err) { toast(err.message, "err"); }
     };
     $("cfgUploadFile").onchange = async (ev) => {
@@ -1965,7 +1965,7 @@
       const txt = allEvents.map((e) => `[${new Date(e.ts * 1000).toISOString()}] [${e.level}] [${e.stage}] ${e.message}`).join("\n");
       const blob = new Blob([txt || "暂无日志\n"], { type: "text/plain;charset=utf-8" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "zteclash.log"; a.click();
+      a.href = URL.createObjectURL(blob); a.download = "knet-proxy.log"; a.click();
     };
     $("btnClearLog").onclick = async () => {
       await api("events/clear", {}); allEvents = []; lastEventId = 0; renderEvents(); toast("日志已清空");

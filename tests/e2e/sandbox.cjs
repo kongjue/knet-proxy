@@ -8,7 +8,7 @@ const path = require("node:path");
 const { setTimeout: delay } = require("node:timers/promises");
 
 const repo = path.resolve(__dirname, "../..");
-const binary = path.resolve(process.env.ZTECLASH_BIN || path.join(repo, "target/debug/zteclash"));
+const binary = path.resolve(process.env.KNET_PROXY_BIN || process.env.ZTECLASH_BIN || path.join(repo, "target/debug/knet-proxy"));
 const host = "127.0.0.1";
 
 async function ports() {
@@ -40,7 +40,7 @@ async function sandbox(use, info) {
   fs.accessSync(binary, fs.constants.X_OK);
   const [web, dnsPort, redirect, mixed] = await ports();
   const root = "http://" + host + ":" + web + "/";
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zteclash-ci-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "knet-proxy-ci-"));
   const udp = dgram.createSocket("udp4");
   const log = info.outputPath("core.log");
   let child;
@@ -85,7 +85,7 @@ async function sandbox(use, info) {
       await once(child, "spawn");
       for (let i = 0; i < 100; i++) {
         if (child.exitCode !== null || child.signalCode !== null)
-          throw Error("ZTEClash exited during startup");
+          throw Error("KNet Proxy exited during startup");
         try {
           const res = await fetch(root + "health", { signal: AbortSignal.timeout(2000) });
           if (res.ok && (await res.json()).ok) return;
@@ -94,7 +94,7 @@ async function sandbox(use, info) {
         }
         await delay(50);
       }
-      throw Error("ZTEClash health check timed out");
+      throw Error("KNet Proxy health check timed out");
     };
     await restart();
     await use({ root, dir, dnsPort, mixed, upstream, restart });

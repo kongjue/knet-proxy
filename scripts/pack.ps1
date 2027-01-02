@@ -8,7 +8,7 @@ $Dist = Join-Path $Root "dist"
 $Stage = Join-Path $Dist "stage"
 $Rpkg = Join-Path $Root "scripts\rpkg.exe"
 $TargetDir = if (-not [string]::IsNullOrWhiteSpace($env:CARGO_TARGET_DIR)) { $env:CARGO_TARGET_DIR } else { Join-Path $Root "target" }
-$Bin = Join-Path $TargetDir "aarch64-unknown-linux-musl\release\zteclash"
+$Bin = Join-Path $TargetDir "aarch64-unknown-linux-musl\release\knet-proxy"
 
 $XzExe = (Get-Command xz -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -ErrorAction SilentlyContinue)
 if (-not $XzExe -and (Test-Path "C:\Program Files\Git\ucrt64\bin\xz.exe")) {
@@ -33,19 +33,19 @@ if (Test-Path $Stage) { Remove-Item -Recurse -Force $Stage }
 New-Item -ItemType Directory -Force -Path "$Stage\bin", "$Stage\assets", $Dist | Out-Null
 Copy-Item "$Root\package\manifest.json" "$Stage\manifest.json"
 Copy-Item "$Root\assets\*" "$Stage\assets\" -Force
-Copy-Item $Bin "$Stage\bin\zteclash"
+Copy-Item $Bin "$Stage\bin\knet-proxy"
 
 # Verify JS syntax
 node --check "$Stage\assets\app.js"
 if ($LASTEXITCODE -ne 0) { throw "app.js syntax check failed" }
 
-# Compress binary for ZTEPlus RPKG v1.2 entry_mode=xz_runtime (BusyBox-safe CRC32 + 2 MiB dict)
-& $XzExe -7 --lzma2=dict=2MiB --check=crc32 -f "$Stage\bin\zteclash"
+# Compress binary for KNet RPKG v1.2 entry_mode=xz_runtime (BusyBox-safe CRC32 + 2 MiB dict)
+& $XzExe -7 --lzma2=dict=2MiB --check=crc32 -f "$Stage\bin\knet-proxy"
 if ($LASTEXITCODE -ne 0) { throw "xz compression failed" }
-& $XzExe -t "$Stage\bin\zteclash.xz"
+& $XzExe -t "$Stage\bin\knet-proxy.xz"
 if ($LASTEXITCODE -ne 0) { throw "xz integrity test failed" }
 
-$PubPath = Join-Path $Dist "zteclash.pub"
+$PubPath = Join-Path $Dist "knet-proxy.pub"
 if ([string]::IsNullOrWhiteSpace($KeyPath)) {
     $KeyPath = Join-Path $Dist "dev-local.key"
 }
@@ -67,17 +67,17 @@ console.log(crypto.createPublicKey(key).export({format:'der', type:'spki'}).suba
 if ($LASTEXITCODE -ne 0 -or $PublicHex -notmatch '^[0-9a-f]{64}$') { throw "Public key derivation failed" }
 if (Test-Path -LiteralPath $PubPath) {
     $existing = (Get-Content -LiteralPath $PubPath -Raw).Trim() -creplace '^rpkg-v1-public ', ''
-    if ($existing.Trim() -ne $PublicHex) { throw "Existing zteclash.pub does not match signing key" }
+    if ($existing.Trim() -ne $PublicHex) { throw "Existing knet-proxy.pub does not match signing key" }
 } else {
     New-Item -ItemType File -Path $PubPath -Value "rpkg-v1-public $PublicHex" | Out-Null
 }
 
 $Manifest = Get-Content "$Root\package\manifest.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $Ver = $Manifest.version
-if (-not [System.Text.Encoding]::ASCII.GetString($elf).Contains("ZTEClash $Ver")) {
-    throw "Compiled binary does not contain expected version string 'ZTEClash $Ver' (stale binary?)"
+if (-not [System.Text.Encoding]::ASCII.GetString($elf).Contains("KNet Proxy $Ver")) {
+    throw "Compiled binary does not contain expected version string 'KNet Proxy $Ver' (stale binary?)"
 }
-$OutPkg = Join-Path $Dist "zteclash-$Ver-arm64.kpkg"
+$OutPkg = Join-Path $Dist "knet-proxy-$Ver-arm64.kpkg"
 Write-Host "Running official rpkg lint..."
 & $Rpkg lint -dir $Stage
 if ($LASTEXITCODE -ne 0) { throw "rpkg lint failed" }
@@ -91,10 +91,10 @@ Write-Host "Verifying .kpkg signature & manifest..."
 if ($LASTEXITCODE -ne 0) { throw "rpkg verify failed" }
 
 $pkgSize = (Get-Item $OutPkg).Length
-$xzSize = (Get-Item "$Stage\bin\zteclash.xz").Length
+$xzSize = (Get-Item "$Stage\bin\knet-proxy.xz").Length
 $rawSize = $elf.Length
 $sha = (Get-FileHash -Algorithm SHA256 $OutPkg).Hash.ToLower()
-Set-Content -Path (Join-Path $Dist "SHA256SUMS.txt") -Value "$sha  zteclash-$Ver-arm64.kpkg"
+Set-Content -Path (Join-Path $Dist "SHA256SUMS.txt") -Value "$sha  knet-proxy-$Ver-arm64.kpkg"
 
 Write-Host "=== BUILD & VERIFY SUMMARY ==="
 Write-Host ("Raw ARM64 ELF  : {0:N0} bytes ({1:N2} MiB)" -f $rawSize, ($rawSize / 1MB))

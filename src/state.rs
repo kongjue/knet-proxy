@@ -134,6 +134,7 @@ fn ca_file(data_dir: &Path) -> Option<Vec<u8>> {
             candidates.push(up.join("config/ca-certificates.crt"));
         }
     }
+    candidates.push("/Plugin/knet/config/ca-certificates.crt".into());
     candidates.push("/Plugin/zteplus/config/ca-certificates.crt".into());
     candidates.push("/etc/ssl/certs/ca-certificates.crt".into());
     candidates.into_iter().find_map(|p| {
@@ -607,7 +608,7 @@ impl AppState {
         sync_providers(&mut cfg, &engine.config());
         engine
             .telemetry()
-            .log("信息", "启动", "ZTEClash 引擎初始化完成");
+            .log("信息", "启动", "KNet Proxy 引擎初始化完成");
         let state = Arc::new(Self {
             lan_ip: cli.lan_ip,
             upstream_dns: cli.upstream_dns,
@@ -1939,7 +1940,7 @@ pub mod config {
                 dns: DnsConfig::default(),
                 sniff: SniffConfig::default(),
                 mixed: MixedConfig {
-                    username: "zteclash".into(),
+                    username: "knet-proxy".into(),
                     ..Default::default()
                 },
                 traffic: TrafficControlConfig::default(),
@@ -3915,7 +3916,7 @@ mod migration {
     impl Temp {
         fn new() -> Self {
             let path =
-                std::env::temp_dir().join(format!("zteclash-test-{}", rand::random::<u64>()));
+                std::env::temp_dir().join(format!("knet-proxy-test-{}", rand::random::<u64>()));
             fs::create_dir(&path).unwrap();
             Self(path)
         }
